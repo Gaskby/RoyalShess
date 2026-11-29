@@ -56,8 +56,8 @@
      el juego y `.sw.t-<id>` para el botón del selector); aquí solo está el
      orden en que salen y qué logro hace falta para poder usarlos. */
   const THEMES = [
-    { id: 'neon' },
     { id: 'chesscom' },
+    { id: 'neon' },
     { id: 'madera' },
     { id: 'synthwave' },
     { id: 'crt',    needs: 'pesadilla' },

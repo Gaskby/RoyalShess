@@ -56,6 +56,8 @@ function plain(rel, name) {
   return rel.split(path.sep)[0] === VENDOR || SKIP.has(name);
 }
 
+let fileSeq = 0;
+
 function walk(dir, base = dir) {
   for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
     const abs = path.join(dir, entry.name);
@@ -67,7 +69,10 @@ function walk(dir, base = dir) {
       fs.mkdirSync(path.dirname(outPath), { recursive: true });
       if (entry.name.endsWith('.js') && !plain(rel, entry.name)) {
         const code = fs.readFileSync(abs, 'utf8');
-        const result = JavaScriptObfuscator.obfuscate(code, OBFUSCATE_OPTIONS).getObfuscatedCode();
+        // Prefijo unico por archivo: sin esto, dos <script> distintos pueden sacar el
+        // mismo _0xXXXX global para su tabla de cadenas y pisarse en tiempo de ejecucion.
+        const opts = { ...OBFUSCATE_OPTIONS, identifiersPrefix: `rs${fileSeq++}_` };
+        const result = JavaScriptObfuscator.obfuscate(code, opts).getObfuscatedCode();
         fs.writeFileSync(outPath, result);
         console.log('  ofuscado  ' + rel);
       } else {

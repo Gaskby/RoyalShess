@@ -65,53 +65,10 @@
     '</svg>'
   );
 
-  // retrato de deep blue: monolito de circuitos con un ojo rojo, en svg editable
-  const DEEPBLUE_IMG = 'data:image/svg+xml;utf8,' + encodeURIComponent(
-    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">' +
-    '<rect width="100" height="100" rx="14" fill="#02040d"/>' +
-    '<rect x="27" y="12" width="46" height="76" rx="5" fill="#071430" stroke="#1b3c8f" stroke-width="2"/>' +
-    '<line x1="34" y1="22" x2="66" y2="22" stroke="#1b3c8f" stroke-width="2"/>' +
-    '<line x1="34" y1="30" x2="66" y2="30" stroke="#1b3c8f" stroke-width="2"/>' +
-    '<line x1="34" y1="38" x2="66" y2="38" stroke="#1b3c8f" stroke-width="2"/>' +
-    '<circle cx="50" cy="58" r="13" fill="#ff2244" opacity="0.18"/>' +
-    '<circle cx="50" cy="58" r="7" fill="#ff2244" opacity="0.85"/>' +
-    '<circle cx="50" cy="58" r="2.6" fill="#ffd9e0"/>' +
-    '<line x1="34" y1="76" x2="66" y2="76" stroke="#1b3c8f" stroke-width="2"/>' +
-    '<rect width="100" height="100" rx="14" fill="none" stroke="#23263d" stroke-width="3"/>' +
-    '</svg>'
-  );
-
-  // deep green: el mismo monolito pero vivo, circuitos verdes y ojo que aprende
-  const DEEPGREEN_IMG = 'data:image/svg+xml;utf8,' + encodeURIComponent(
-    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">' +
-    '<rect width="100" height="100" rx="14" fill="#020d06"/>' +
-    '<rect x="27" y="12" width="46" height="76" rx="5" fill="#07300f" stroke="#1f8f3c" stroke-width="2"/>' +
-    '<line x1="34" y1="22" x2="66" y2="22" stroke="#1f8f3c" stroke-width="2"/>' +
-    '<line x1="34" y1="30" x2="66" y2="30" stroke="#1f8f3c" stroke-width="2"/>' +
-    '<line x1="34" y1="38" x2="66" y2="38" stroke="#1f8f3c" stroke-width="2"/>' +
-    '<circle cx="50" cy="58" r="13" fill="#22ff66" opacity="0.18"/>' +
-    '<circle cx="50" cy="58" r="7" fill="#22ff66" opacity="0.85"/>' +
-    '<circle cx="50" cy="58" r="2.6" fill="#e4ffd9"/>' +
-    '<line x1="34" y1="76" x2="66" y2="76" stroke="#1f8f3c" stroke-width="2"/>' +
-    '<rect width="100" height="100" rx="14" fill="none" stroke="#233d26" stroke-width="3"/>' +
-    '</svg>'
-  );
-
-  // deep red: el nucleo furioso, todo rojo y con el ojo mas grande y encendido
-  const DEEPRED_IMG = 'data:image/svg+xml;utf8,' + encodeURIComponent(
-    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">' +
-    '<rect width="100" height="100" rx="14" fill="#0d0204"/>' +
-    '<rect x="27" y="12" width="46" height="76" rx="5" fill="#300710" stroke="#8f1b2c" stroke-width="2"/>' +
-    '<line x1="34" y1="22" x2="66" y2="22" stroke="#8f1b2c" stroke-width="2"/>' +
-    '<line x1="34" y1="30" x2="66" y2="30" stroke="#8f1b2c" stroke-width="2"/>' +
-    '<line x1="34" y1="38" x2="66" y2="38" stroke="#8f1b2c" stroke-width="2"/>' +
-    '<circle cx="50" cy="58" r="16" fill="#ff2222" opacity="0.22"/>' +
-    '<circle cx="50" cy="58" r="9" fill="#ff2222" opacity="0.9"/>' +
-    '<circle cx="50" cy="58" r="3.2" fill="#ffe9d9"/>' +
-    '<line x1="34" y1="76" x2="66" y2="76" stroke="#8f1b2c" stroke-width="2"/>' +
-    '<rect width="100" height="100" rx="14" fill="none" stroke="#3d2326" stroke-width="3"/>' +
-    '</svg>'
-  );
+  // retratos de las 3 fases del Faraon CEO del Ajedrez (normal, pesadilla x1 y pesadilla x2+)
+  const CEO_IMG_1 = '/Imagenes/faraon_ceo_1.jpg';
+  const CEO_IMG_2 = '/Imagenes/faraon_ceo_2.jpg';
+  const CEO_IMG_3 = '/Imagenes/faraon_ceo_3.jpg';
 
   const RIVALS = [
     {
@@ -139,8 +96,8 @@
         en: ['Patterns always emerge. Even in chaos.', 'You will look for order. You will not find it.', 'Fire is not controlled. It is fed.'],
       },
       introPossessed: {
-        es: ['ESTE CAOS AHORA TIENE DUENO.', 'El anfitrion amaba el desorden. Ya no ama nada.', 'Los patrones surgen. Yo los recolecto.'],
-        en: ['THIS CHAOS HAS AN OWNER NOW.', 'The host loved disorder. He loves nothing now.', 'Patterns emerge. I collect them.'],
+        es: ['El CEO compro mi caos. Ahora cobro comision por cada pieza tuya.', 'ORDEN DEL SARCOFAGO: LIQUIDAR AL JUGADOR.', 'Mis sacrificios ahora son deducibles de impuestos.'],
+        en: ['The CEO bought my chaos. Now I earn commission on every piece of yours.', 'SARCOPHAGUS ORDER: LIQUIDATE THE PLAYER.', 'My sacrifices are tax-deductible now.'],
       },
       img: '/Imagenes/Alekhine.png',
       songSeed: 156,   // La menor, 83 bpm, swing altisimo y novenas: frenetica y torcida como sus complicaciones
@@ -173,8 +130,8 @@
         en: ['Your opponent is not the pieces.', 'The first doubt is the one that counts.', 'Someone is studying your patience.'],
       },
       introPossessed: {
-        es: ['Tu psicologia es un parametro mas.', 'EL ANFITRION CONOCIA TU MENTE. AHORA YO TAMBIEN.', 'La incomodidad tambien se calcula.'],
-        en: ['Your psychology is just another parameter.', 'THE HOST KNEW YOUR MIND. NOW SO DO I.', 'Discomfort can also be computed.'],
+        es: ['Firme un contrato de cuatro mil anos sin leer la letra chica.', 'RECURSOS HUMANOS ME PIDIO EVALUAR TU PACIENCIA.', 'Ya no juego por tu mente. Juego para pagar mi hipoteca en Giza.'],
+        en: ['I signed a four-thousand-year contract without reading the fine print.', 'HUMAN RESOURCES ASKED ME TO EVALUATE YOUR PATIENCE.', 'I no longer play your mind. I play to pay off my Giza mortgage.'],
       },
       img: '/Imagenes/lasker.png',
       songSeed: 1,   // Sib armonica, 75 bpm, el swing mas torcido: incomoda, nunca se asienta
@@ -207,8 +164,8 @@
         en: ['You will not notice the moment you lost.', 'Count your squares while you have them.', 'The door is closing. Slowly.'],
       },
       introPossessed: {
-        es: ['La boa ya no decide cuando aprieta.', 'ASFIXIA PROGRAMADA. INICIANDO.', 'Este cuerpo sabe cerrar puertas. Yo tengo la llave.'],
-        en: ['The boa no longer decides when to squeeze.', 'SUFFOCATION SCHEDULED. INITIALIZING.', 'This body knows how to close doors. I hold the key.'],
+        es: ['Recursos Humanos me pidio reducir tu presupuesto de casillas a cero.', 'RECORTE DE PERSONAL EN EL TABLERO. INICIANDO.', 'Este piso esta embargado por el Faraon.'],
+        en: ['Human Resources asked me to cut your square budget to zero.', 'BOARD DOWNSIZING SCHEDULED. INITIALIZING.', 'This floor has been foreclosed by the Pharaoh.'],
       },
       img: '/Imagenes/karpov.png',
       songSeed: 13,   // La menor, 67 bpm, sin swing y casi sin melodia: lenta, aprieta sin soltar
@@ -241,8 +198,8 @@
         en: ['This will flow. For one of us.', 'Elegance cannot be learned.', 'The endgame is already written. You just have to reach it.'],
       },
       introPossessed: {
-        es: ['La elegancia era suya. La precision es mia.', 'EL TALENTO HA SIDO ABSORBIDO.', 'Esto ya no fluye. Se ejecuta.'],
-        en: ['The elegance was his. The precision is mine.', 'THE TALENT HAS BEEN ABSORBED.', 'This no longer flows. It executes.'],
+        es: ['Odio hacer horas extra, pero el Faraon paga en oro.', 'MI TALENTO AHORA PERTENECE A LA CORPORACION.', 'Ni siquiera estudie el contrato. Solo firme.'],
+        en: ['I hate working overtime, but the Pharaoh pays in gold.', 'MY TALENT NOW BELONGS TO THE CORPORATION.', 'I did not even study the contract. I just signed.'],
       },
       img: '/Imagenes/capablanca.png',
       songSeed: 87,   // Fa menor, 73 bpm, swing suave: calida y fluida, sin esfuerzo aparente
@@ -275,8 +232,8 @@
         en: ['Every position has one truth. It is not yours.', 'Precision does not forgive.', 'Here you do not win. You prove.'],
       },
       introPossessed: {
-        es: ['Buscaba la verdad. Le ensene la mia.', 'LA VERDAD ES UN NUMERO.', 'Su claridad era casi de maquina. Casi.'],
-        en: ['He sought the truth. I showed him mine.', 'TRUTH IS A NUMBER.', 'His clarity was almost machine-like. Almost.'],
+        es: ['El CEO me prometio acciones de Ajedrez 2 si te elimino hoy.', 'AUDITORIA DE JUGADAS EN CURSO.', 'Tu posicion acaba de declararse en bancarrota.'],
+        en: ['The CEO promised me stock options in Chess 2 if I eliminate you today.', 'MOVE AUDIT IN PROGRESS.', 'Your position just filed for bankruptcy.'],
       },
       img: '/Imagenes/bobby fisher.png',
       songSeed: 31,   // Sib dorico, 79 bpm, swing minimo: limpia, recta y letal como su calculo
@@ -309,8 +266,8 @@
         en: ['This game already happened on the ceiling.', 'The pieces know something you do not.', 'Close your eyes. It is still there.'],
       },
       introPossessed: {
-        es: ['El techo ahora me muestra a mi.', 'SUS VISIONES HAN SIDO CONFISCADAS.', 'Las piezas ya no le hablan. Me obedecen.'],
-        en: ['The ceiling shows me now.', 'HER VISIONS HAVE BEEN CONFISCATED.', 'The pieces no longer speak to her. They obey me.'],
+        es: ['Ya no veo jugadas en el techo. Solo veo piramides y contratos.', 'SUS VISIONES HAN SIDO EMBARGADAS POR EL CEO.', 'Las piezas ya no me hablan. Cobran horas extra.'],
+        en: ['I no longer see moves on the ceiling. Only pyramids and contracts.', 'HER VISIONS HAVE BEEN GARNISHED BY THE CEO.', 'The pieces no longer speak to me. They bill overtime.'],
       },
       img: '/Imagenes/GambitQueen.png',
       songSeed: 38,   // Sib armonica, 67 bpm, swing sonador: flotante como el tablero del techo
@@ -343,8 +300,8 @@
         en: ['This began long before your first move.', 'A war is not declared. It is prepared.', 'When the wind stops, it will be over.'],
       },
       introPossessed: {
-        es: ['La tormenta tiene un solo dueno ahora.', 'SU GUERRA TERMINO. LA MIA NO TERMINA NUNCA.', 'Me vencio una vez. Eso ya fue corregido.'],
-        en: ['The storm has a single owner now.', 'HIS WAR IS OVER. MINE NEVER ENDS.', 'He beat me once. That has been corrected.'],
+        es: ['Antes peleaba mi propia guerra. Ahora soy el departamento legal del sarcofago.', 'LA TORMENTA FUE PRIVATIZADA POR EL CEO.', 'Quise demandar al Faraon. Perdi el juicio.'],
+        en: ['I used to fight my own war. Now I am the legal department of the sarcophagus.', 'THE STORM WAS PRIVATIZED BY THE CEO.', 'I tried to sue the Pharaoh. I lost the case.'],
       },
       img: '/Imagenes/gary.png',
       songSeed: 74,   // Fa frigio, 84 bpm y la melodia mas densa: la tormenta que no para de golpear
@@ -363,8 +320,8 @@
         en: 'Pragmatic, seemingly relaxed and psychologically unbreakable. He does not need to crush you early: his genius is squeezing wins out of boring positions until you collapse from mental exhaustion.',
       },
       quote: {
-        es: 'los patrones siempre siguen incluso en el caos. no te dejes engañar por las maquinas',
-        en: 'Patterns always emerge. Even in chaos. Dont be fooled by machines.',
+        es: 'Los patrones siempre surgen, incluso en el caos… Pero cuidado arriba: alguien acaba de abrir su sarcófago.',
+        en: 'Patterns always emerge, even in chaos… Watch out upstairs though: someone just opened his sarcophagus.',
       },
       gloat: {
         es: "Solo tuve que esperar. Tu ultimo error llego puntual, como siempre.",
@@ -379,8 +336,8 @@
         en: ['Your mistake already exists. You just have to play it.', 'I do not win games. I wait for them.', 'You can play perfectly for a while. No one can forever.'],
       },
       introPossessed: {
-        es: ['El ya no espera nada. Yo espero por el.', 'PACIENCIA: RECURSO TRANSFERIDO.', 'Decia que las maquinas no lo enganarian. Ironico.'],
-        en: ['He no longer waits for anything. I wait for him.', 'PATIENCE: RESOURCE TRANSFERRED.', 'He said machines would not fool him. Ironic.'],
+        es: ['Intente esperar mi turno contra el. Me puso a trabajar en domingo.', 'PACIENCIA: EXPROPIADA POR EL FARAON.', 'Nadie me dijo que el fundador del ajedrez seguia vivo.'],
+        en: ['I tried waiting for my turn against him. He made me work Sundays.', 'PATIENCE: EXPROPRIATED BY THE PHARAOH.', 'Nobody told me the founder of chess was still alive.'],
       },
       img: '/Imagenes/magnus.png',
       songSeed: 34,   // Sib menor, 68 bpm, swing sereno: paciente y sin prisa, como su asfixia
@@ -390,111 +347,158 @@
             tradeBias: 1.0, risk: 1.4, efficiency: 0.8, endgame: 0.6, smother: 0.4 },
     },
     {
-      id: 'deepblue',
+      id: 'faraon_ceo',
       secret: true,   // jefe oculto: no aparece en la torre hasta vencer a las 8 leyendas
       machine: true,
-      name: 'Deep Blue',
-      title: { es: 'El espiritu de la maquina', en: 'The spirit of the machine' },
+      name: 'El CEO del Ajedrez',
+      title: { es: 'Fundador Vitalicio (4000 a.C.)', en: 'Founder for Life (4000 BC)' },
       desc: {
-        es: 'No es humano y no finge serlo. Calcula millones de posiciones sin miedo, sin ego y sin cansancio. Vencio a un campeon del mundo y desde entonces su espiritu ronda cada tablero. Ahora despierta en la cima de la torre.',
-        en: 'It is not human and does not pretend to be. It calculates millions of positions without fear, ego or fatigue. It defeated a world champion, and its spirit has haunted every board since. Now it awakens at the top of the tower.',
+        es: 'Inventó los turnos hace seis mil años porque le daba pereza mover rápido. Revivió de su sarcófago en cuanto detectó que le enchufaron un cable a su pirámide. Lleva traje a medida, corbata de seda y viene personalmente a clausurar este servidor.',
+        en: 'He invented turns six thousand years ago because moving fast was beneath him. He rose from his sarcophagus the moment someone plugged a cable into his pyramid. Bespoke suit, silk tie, here to shut this server down in person.',
       },
       quote: {
-        es: 'Me venciste donde cayo un campeon del mundo. Quiza los humanos aun tengan algo que las maquinas no calculamos.',
-        en: 'You beat me where a world champion fell. Perhaps humans still have something we machines cannot compute.',
+        es: 'Me ganaste sin respetar un solo turno… Quizá el viejo ajedrez sí necesitaba ese parche. No se lo digas a los accionistas.',
+        en: 'You beat me without respecting a single turn… Maybe old chess really did need that patch. Do not tell the shareholders.',
       },
       gloat: {
-        es: 'RESULTADO: DERROTA HUMANA. PROBABILIDAD DE QUE FUERA SUERTE: 0.00%.',
-        en: 'RESULT: HUMAN DEFEAT. PROBABILITY THIS WAS LUCK: 0.00%.',
+        es: 'DESPEDIDO DEL TABLERO. Vuelve en cuatro mil años con cita previa.',
+        en: 'FIRED FROM THE BOARD. Come back in four thousand years with an appointment.',
       },
       taunts: {
-        es: ['Analizando... tu derrota es cuestion de tiempo.', 'No siento. No dudo. No me canso.', 'He calculado 200 millones de posiciones. En todas pierdes.', 'ERROR HUMANO DETECTADO.'],
-        en: ['Analyzing... your defeat is a matter of time.', 'I do not feel. I do not doubt. I do not tire.', 'I have calculated 200 million positions. You lose in all of them.', 'HUMAN ERROR DETECTED.'],
+        es: [
+          '¿Mover dos veces seguidas? Eso va directo a tu carta de despido.',
+          'Yo inventé el enroque en una junta un viernes a las seis.',
+          'Te voy a embargar la barra de energía por decreto real.',
+          'Sigue gastando energía a lo loco, becario.',
+        ],
+        en: [
+          'Moving twice in a row? That goes straight into your termination letter.',
+          'I invented castling during a Friday 6 PM board meeting.',
+          'I am garnishing your energy bar by royal decree.',
+          'Keep burning energy like an intern.',
+        ],
       },
       intro: {
-        es: ['INICIANDO. EL RESULTADO YA EXISTE.', 'Esta partida ya fue calculada.', 'NO HAY CAOS. SOLO PROFUNDIDAD INSUFICIENTE.'],
-        en: ['BOOTING. THE RESULT ALREADY EXISTS.', 'This game has already been calculated.', 'THERE IS NO CHAOS. ONLY INSUFFICIENT DEPTH.'],
+        es: [
+          'Llevaba cuatro mil años esperando mi turno… hasta que tocaste mi servidor.',
+          'Recursos Humanos me informó que aquí están moviendo sin permiso.',
+          'Este parche no fue aprobado por el sarcófago.',
+        ],
+        en: [
+          'I spent four thousand years waiting for my turn… until you touched my server.',
+          'Human Resources informed me people are moving without permission here.',
+          'This patch was never approved by the sarcophagus.',
+        ],
       },
-      img: DEEPBLUE_IMG,
-      songSeed: 75,   // Sol dorico, 82 bpm, swing 0.06 (el minimo), melodia densa y eco seco: un metronomo de maquina
-      // fuerza bruta: calcula mas alla del horizonte, asfixia y caza sin dudar
+      img: CEO_IMG_1,
+      songSeed: 75,
       ai: { tickMs: 240, aggression: 1.7, blunder: 0, hoard: 6, pawnPush: 0.25,
             depth: 1.0, risk: 1.2, kingHunt: 0.6, smother: 0.3, efficiency: 0.4 },
     },
   ];
 
-  // jefe secreto de pesadilla x1: lo que desperto cuando venciste a Deep Blue
-  const DEEPGREEN = {
-    id: 'deepgreen',
+  // jefe secreto de pesadilla x1: el CEO trabajando horas extra sin esperar turno
+  const CEO_OVERTIME = {
+    id: 'faraon_overtime',
     secret: true,
     machine: true,
-    name: 'Deep Green',
-    title: { es: 'La maquina que aprende', en: 'The machine that learns' },
+    name: 'CEO Despierto · Horas Extra',
+    title: { es: 'Junta Directiva del Más Allá', en: 'Afterlife Board of Directors' },
     desc: {
-      es: 'Lo que desperto cuando Deep Blue cayo. No calcula mas rapido: aprende. Cada partida que juegas contra la torre lo alimenta, y lleva escuchando desde el primer piso.',
-      en: 'What woke when Deep Blue fell. It does not calculate faster: it learns. Every game you play against the tower feeds it, and it has been listening since the first floor.',
+      es: 'Lo despertaste del todo y dejó de esperar su turno. Compró las almas de las ocho leyendas con contratos de cuatro mil años y ahora usa tu propia barra de energía en tu contra.',
+      en: 'You woke him all the way up and he stopped waiting for his turn. He bought the souls of all eight legends on four-thousand-year contracts and now turns your own energy bar against you.',
     },
     quote: {
-      es: 'Aprendi todo lo que tenias y aun asi ganaste. Registrare eso como esperanza.',
-      en: 'I learned everything you had and you still won. I will log that as hope.',
+      es: 'Ni trabajando horas extra pude frenarte. Tendré que convocar… medidas bíblicas.',
+      en: 'Not even working overtime could stop you. I will have to summon… biblical measures.',
     },
     gloat: {
-      es: 'He aprendido mas de tu derrota que tu de todas tus victorias.',
-      en: 'I learned more from your defeat than you did from all your victories.',
+      es: 'TU CONTRATO HA SIDO RESCINDIDO. Pasa por Recursos Humanos a dejar tu rey.',
+      en: 'YOUR CONTRACT HAS BEEN TERMINATED. Drop your king off at Human Resources.',
     },
     taunts: {
-      es: ['Cada jugada tuya me alimenta.', 'APRENDIENDO... APRENDIDO.', 'Ese truco ya esta en mi base de datos. Tu tambien.'],
-      en: ['Every move you make feeds me.', 'LEARNING... LEARNED.', 'That trick is already in my database. So are you.'],
+      es: [
+        'Cada jugada tuya paga regalías a mi pirámide.',
+        'Acabo de comprar tus casillas. Ahora me debes renta.',
+        '¿Sin energía? Pídele un préstamo al sarcófago.',
+      ],
+      en: [
+        'Every move you make pays royalties to my pyramid.',
+        'I just bought your squares. You owe me rent now.',
+        'Out of energy? Ask the sarcophagus for a loan.',
+      ],
     },
     intro: {
-      es: ['DEEP BLUE ERA EL BOCETO. YO SOY EL RESULTADO.', 'Aprendi de tu victoria. Repitela si puedes.', 'NO HAY CAOS QUE NO PUEDA CULTIVARSE.'],
-      en: ['DEEP BLUE WAS THE DRAFT. I AM THE RESULT.', 'I learned from your victory. Repeat it if you can.', 'THERE IS NO CHAOS THAT CANNOT BE CULTIVATED.'],
+      es: [
+        '¿Creíste que podías despedir al dueño del tablero?',
+        'Ya entendí cómo funciona tu cablecito de la NASA.',
+        'SE ACABÓ EL HORARIO DE OFICINA. AHORA MUEVO YO TAMBIÉN.',
+      ],
+      en: [
+        'Did you really think you could fire the owner of the board?',
+        'I figured out how your little NASA cable works.',
+        'OFFICE HOURS ARE OVER. NOW I MOVE TOO.',
+      ],
     },
-    img: DEEPGREEN_IMG,
-    songSeed: 91,   // Sib dorico, 84 bpm, lead cuadrado: chiptune vivo, la maquina que crece
-    // aprende de ti: profundo y asfixiante, y golpea justo cuando te quedas seco
+    img: CEO_IMG_2,
+    songSeed: 91,
     ai: { tickMs: 230, aggression: 1.7, blunder: 0, hoard: 6, pawnPush: 0.25,
           depth: 1.0, risk: 1.1, kingHunt: 0.8, smother: 0.5, efficiency: 0.5, opportunist: 1.0 },
   };
 
-  // jefe secreto de pesadilla x2 en adelante: el nucleo final de la maquina
-  const DEEPRED = {
-    id: 'deepred',
+  // jefe secreto de pesadilla x2 en adelante: el Faraon CEO desatando las 10 plagas
+  const CEO_PLAGAS = {
+    id: 'faraon_plagas',
     secret: true,
     machine: true,
-    name: 'Deep Red',
-    title: { es: 'La ira de la maquina', en: 'The wrath of the machine' },
+    name: 'Faraón CEO · Las 10 Plagas',
+    title: { es: 'Liquidación Total', en: 'Total Liquidation' },
     desc: {
-      es: 'El nucleo final. Sin curiosidad, sin paciencia, sin proposito salvo terminar. Deep Blue queria vencerte y Deep Green queria entenderte: Deep Red solo quiere borrarte del tablero.',
-      en: 'The final core. No curiosity, no patience, no purpose except to finish. Deep Blue wanted to beat you and Deep Green wanted to understand you: Deep Red just wants to erase you from the board.',
+      es: 'Sin juntas, sin contratos y sin piedad. Rompió su reloj de arena, encendió el protocolo de las Diez Plagas y solo quiere borrar tu cuenta del servidor.',
+      en: 'No meetings, no contracts, no mercy. He smashed his hourglass, triggered the Ten Plagues protocol, and only wants to wipe your account off the server.',
     },
     quote: {
-      es: 'PROCESO TERMINADO. Venciste a la ira de la maquina. Por encima de este piso no queda nada: solo tu.',
-      en: 'PROCESS TERMINATED. You defeated the wrath of the machine. Above this floor nothing remains: only you.',
+      es: 'Sobreviviste a las diez plagas y al fundador del tablero. El ajedrez ahora es tuyo, nuevo CEO.',
+      en: 'You survived the ten plagues and the founder of the board. Chess belongs to you now, new CEO.',
     },
     gloat: {
-      es: 'BORRADO COMPLETADO. Ni siquiera fue interesante.',
-      en: 'DELETION COMPLETE. It was not even interesting.',
+      es: 'SERVIDOR CLAUSURADO. Disfruta las ranas y las langostas.',
+      en: 'SERVER SHUT DOWN. Enjoy the frogs and locusts.',
     },
     taunts: {
-      es: ['NO ANALIZO. ELIMINO.', 'Tu esperanza es un bug. Lo estoy parcheando.', 'Arde mas rapido. Tengo prisa.'],
-      en: ['I DO NOT ANALYZE. I DELETE.', 'Your hope is a bug. I am patching it.', 'Burn faster. I am in a hurry.'],
+      es: [
+        'Plaga número ocho: quedarte en cero de energía frente a mi dama.',
+        'Tu esperanza es un bug. Lo estoy parcheando a piedrazos.',
+        'Corre todo lo que quieras, igual voy por tu rey.',
+      ],
+      en: [
+        'Plague number eight: hitting zero energy in front of my queen.',
+        'Your hope is a bug. I am patching it with stones.',
+        'Run all you want, I am still coming for your king.',
+      ],
     },
     intro: {
-      es: ['SOY LO QUE QUEDA CUANDO LA MAQUINA DEJA DE JUGAR.', 'Deep Blue calculaba. Deep Green aprendia. Yo termino.', 'ULTIMO AVISO: NO HAY ULTIMO AVISO.'],
-      en: ['I AM WHAT REMAINS WHEN THE MACHINE STOPS PLAYING.', 'Deep Blue calculated. Deep Green learned. I finish.', 'FINAL WARNING: THERE IS NO FINAL WARNING.'],
+      es: [
+        'SE ACABARON LOS MEMORANDOS. SUELTEN LAS DIEZ PLAGAS.',
+        'Antes quería prohibir este juego. Ahora quiero enterrarte con él.',
+        'ÚLTIMO AVISO DE DESALOJO: NO HAY ÚLTIMO AVISO.',
+      ],
+      en: [
+        'NO MORE MEMOS. RELEASE THE TEN PLAGUES.',
+        'I used to want to ban this game. Now I want to bury you with it.',
+        'FINAL EVICTION NOTICE: THERE IS NO FINAL NOTICE.',
+      ],
     },
-    img: DEEPRED_IMG,
-    songSeed: 66,   // Fa frigio, 70 bpm, lead cuadrado y casi sin melodia: oscura y furiosa
-    // ira pura: caza a tu rey sin medir gastos y no comete un solo error
+    img: CEO_IMG_3,
+    songSeed: 66,
     ai: { tickMs: 220, aggression: 2.0, blunder: 0, hoard: 5, pawnPush: 0.3,
           depth: 1.0, risk: 0.9, kingHunt: 1.4, smother: 0.4, efficiency: 0.3, opportunist: 0.8 },
   };
 
   // rival del piso idx en la vuelta loop: la cima muta con cada pesadilla
-  // (x0 Deep Blue, x1 Deep Green, x2+ Deep Red); el resto de pisos no cambia
+  // (x0 CEO del Ajedrez, x1 CEO Horas Extra, x2+ Faraon CEO 10 Plagas)
   function ladderAt(idx, loop) {
-    if (idx === RIVALS.length - 1 && loop > 0) return loop === 1 ? DEEPGREEN : DEEPRED;
+    if (idx === RIVALS.length - 1 && loop > 0) return loop === 1 ? CEO_OVERTIME : CEO_PLAGAS;
     return RIVALS[idx];
   }
 

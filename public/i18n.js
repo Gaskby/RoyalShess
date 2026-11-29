@@ -70,7 +70,7 @@
     'settings.music.lofi':   { es: 'Lo-fi',    en: 'Lo-fi' },
     'settings.music.ambient':{ es: 'Ambient',  en: 'Ambient' },
     'settings.emotes':      { es: 'Emotes en partida', en: 'In-game emotes' },
-    'settings.emotes.note': { es: 'pruebalo si te para tiltiarte',
+    'settings.emotes.note': { es: 'pruébalo si te gusta tiltearte',
                               en: 'just for salty players' },
     'menu.lang':    { es: 'Idioma',  en: 'Language' },
     'menu.search':  { es: 'Buscar partida',      en: 'Find match' },
@@ -86,11 +86,11 @@
     'ladder.next':  { es: 'Siguiente rival', en: 'Next rival' },
     'ladder.done':  { es: '¡Escalera completada! Eres la nueva leyenda.', en: 'Ladder complete! You are the new legend.' },
     'ladder.hidden':{ es: 'Rival oculto', en: 'Hidden rival' },
-    'ladder.awaken':{ es: 'Algo despierta en la cima de la torre...', en: 'Something awakens at the top of the tower...' },
+    'ladder.awaken':{ es: 'Un sarcófago se abre en la oficina del último piso...', en: 'A sarcophagus opens in the top-floor office...' },
     'ladder.nightmare': { es: 'Pesadilla', en: 'Nightmare' },
     'ladder.ngplus':    { es: '☠ Nueva vuelta: modo pesadilla', en: '☠ New run: nightmare mode' },
-    'ladder.loopStart': { es: 'El espíritu de Deep Blue posee la torre...', en: 'The spirit of Deep Blue possesses the tower...' },
-    'ladder.doneNightmare': { es: '¡Pesadilla superada! Ni la máquina pudo contigo.', en: 'Nightmare cleared! Not even the machine could stop you.' },
+    'ladder.loopStart': { es: 'El CEO del Ajedrez puso a toda la torre a trabajar horas extra...', en: 'The CEO of Chess put the whole tower on overtime...' },
+    'ladder.doneNightmare': { es: '¡Pesadilla superada! Ni el Faraón CEO pudo contigo.', en: 'Nightmare cleared! Not even the Pharaoh CEO could stop you.' },
     'theme.locked':    { es: 'Tema bloqueado: gana el logro «{a}»', en: 'Locked theme: earn the “{a}” achievement' },
 
     // nombres de los temas (el color de cada uno vive en style.css)
@@ -141,8 +141,8 @@
     'ach.impecable.d':  { es: 'Vence la escalera entera sin perder ni una partida.',
                           en: 'Clear the whole ladder without losing a single match.' },
     'menu.note': {
-      es: '<b>Buscar partida:</b> rival al azar. <b>Con un amigo:</b> sala privada con código. <b>Escalera:</b> derrota a las leyendas una a una. No hay turnos: cada quien mueve cuando tiene energía. La partida dura {min} minutos.',
-      en: '<b>Find match:</b> random opponent. <b>With a friend:</b> private room with a code. <b>Ladder:</b> defeat the legends one by one. No turns: everyone moves whenever they have energy. Matches last {min} minutes.',
+      es: '<b>Escalera:</b> derrota a las leyendas una a una al instante. <b>Con un amigo:</b> sala privada con código. <b>Buscar partida:</b> rival online al azar. No hay turnos: cada quien mueve cuando tiene energía ({min} min).',
+      en: '<b>Ladder:</b> defeat the legends one by one instantly. <b>With a friend:</b> private room with a code. <b>Find match:</b> random online opponent. No turns: everyone moves whenever they have energy ({min} min).',
     },
 
     // sala privada
@@ -172,6 +172,9 @@
     },
     'common.cancel': { es: 'Cancelar', en: 'Cancel' },
     'search.title':  { es: 'Buscando rival…', en: 'Searching for opponent…' },
+    'search.slow':   { es: '¿Poca gente conectada ahora? Juega al instante contra una leyenda:',
+                       en: 'Quiet queue right now? Jump straight into a legend match:' },
+    'search.playLadder': { es: 'Jugar Escalera ahora', en: 'Play Ladder now' },
 
     // resultado
     'result.win':         { es: 'Ganaste',   en: 'You win' },

@@ -23,7 +23,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/style.css">
 </head>
-<body class="booting">
+<body class="booting theme-chesscom">
 <span class="lang-row" id="langRow"></span>
 <div class="app">
   <div class="topbar">
@@ -102,12 +102,14 @@
       <button class="resumebtn ico-btn" id="btnResume" style="display:none"></button>
       <input id="nameInput" class="code-input name-input" type="text" maxlength="14" data-i18n-ph="menu.name.ph" placeholder="TU NOMBRE (OPCIONAL)" autocomplete="off" spellcheck="false">
       <div class="menu-btns">
-        <button class="playbtn" id="btnQueue" disabled data-i18n="menu.search">Buscar partida</button>
+        <button class="playbtn" id="btnLadder" disabled data-i18n="menu.ladder">Escalera de leyendas</button>
         <button class="btn big" id="btnFriend" disabled data-i18n="menu.friend">Jugar con un amigo</button>
+        <button class="btn big" id="btnQueue" disabled data-i18n="menu.search">Buscar partida</button>
         <button class="btn big" id="btnCPU" disabled style="display:none" data-i18n="menu.cpu">Jugar vs CPU</button>
-        <button class="btn big" id="btnLadder" disabled data-i18n="menu.ladder">Escalera de leyendas</button>
-        <button class="btn big" id="btnBoard" data-i18n="menu.board">Clasificación</button>
-        <button class="btn big" id="btnHelp" data-i18n="menu.help">Cómo jugar</button>
+        <div class="menu-subrow">
+          <button class="btn big" id="btnHelp" data-i18n="menu.help">Cómo jugar</button>
+          <button class="btn big" id="btnBoard" data-i18n="menu.board">Clasificación</button>
+        </div>
       </div>
       <div class="small-note" data-i18n-html="menu.note"></div>
     </div>
@@ -192,6 +194,10 @@
     <div id="screenSearch" style="display:none">
       <div class="spinner"></div>
       <div class="searching-txt" data-i18n="search.title">Buscando rival…</div>
+      <div id="searchSlow" class="search-slow" style="display:none">
+        <div class="small-note" data-i18n="search.slow">¿Tarda mucho? Pelea contra una leyenda sin esperar.</div>
+        <button class="playbtn" id="btnSearchLadder" data-i18n="search.playLadder">Jugar Escalera ahora</button>
+      </div>
       <div class="menu-btns">
         <button class="btn" id="btnCancel" data-i18n="common.cancel">Cancelar</button>
       </div>

@@ -46,7 +46,7 @@ let musicOn = localStorage.getItem('rs-music') !== '0';     // música lo-fi de 
 // ?music=ambient lo fuerza en esta sesión (útil para probar)
 let musicStyle = localStorage.getItem('rs-mstyle') === 'ambient' ? 'ambient' : 'lofi';
 if (new URLSearchParams(location.search).get('music') === 'ambient') musicStyle = 'ambient';
-let theme = localStorage.getItem('rs-theme') || 'neon';     // catalogo en achievements.js
+let theme = localStorage.getItem('rs-theme') || 'chesscom'; // catalogo en achievements.js
 // escalera de leyendas: rivales vencidos hasta ahora y contra cual peleas
 const RV = window.RSRivals;
 // logros y catalogo de temas: la lista se edita en public/achievements.js
@@ -75,8 +75,8 @@ const rivalAt = (idx) => RV.ladderAt(idx, ladderLoop);
 // torre esta vuelta (x1 Deep Blue, x2 Deep Green caido, x3+ Deep Red)
 function corruptionColor(){
   const r = rivalAt(currentLadder);
-  if (r && r.id === 'deepgreen') return 'green';
-  if (r && r.id === 'deepred') return 'red';
+  if (r && r.id === 'faraon_overtime') return 'green';
+  if (r && r.id === 'faraon_plagas') return 'red';
   return ladderLoop === 1 ? 'blue' : ladderLoop === 2 ? 'green' : 'red';
 }
 // un rival esta poseido en pesadilla, salvo el propio jefe secreto que posee a los demas
@@ -502,11 +502,20 @@ function onPointerCancel(){
 }
 
 // Pantallas del overlay
+let searchSlowTimer = null;
 function showScreen(name){   // menu | settings | friend | waiting | search | tut | help | board | ladder | ach | replays | replay | result | null en juego
   if (name !== 'help') stopDemo();   // al salir de las reglas se detiene la demo
   if (name !== 'tut') RSTutorial.stop();   // el tutorial jugable no sigue corriendo de fondo
   if (name !== 'replay') RSReplay.stop();   // al salir del reproductor se detiene la cinta
   if (name !== 'menu') endTour();    // el tutorial de bienvenida vive solo en el menú
+  clearTimeout(searchSlowTimer);
+  const slowBox = $('searchSlow');
+  if (slowBox) slowBox.style.display = 'none';
+  if (name === 'search' && slowBox){
+    searchSlowTimer = setTimeout(() => {
+      if (curScreen === 'search') slowBox.style.display = '';
+    }, 8000);
+  }
   curScreen = name;
   overlay.classList.toggle('hidden', name===null);
   // el reproductor necesita un panel más ancho para que el tablero luzca
@@ -531,7 +540,7 @@ function showScreen(name){   // menu | settings | friend | waiting | search | tu
   if (name==='menu') $('btnResume').style.display = (state && (state.phase==='live' || state.phase==='countdown')) ? '' : 'none';
 }
 // vs CPU rápido desactivado: contra la máquina solo se pelea en la escalera de leyendas
-function enableMenu(on){ menuEnabled=on; btnQueue.disabled=!on; btnFriend.disabled=!on; btnCPU.disabled=true; $('btnLadder').disabled=!on; btnQueue.textContent = tr(on ? 'menu.search' : 'status.connecting'); }
+function enableMenu(on){ menuEnabled=on; btnQueue.disabled=!on; btnFriend.disabled=!on; btnCPU.disabled=true; $('btnLadder').disabled=!on; $('btnLadder').textContent = tr(on ? 'menu.ladder' : 'status.connecting'); btnQueue.textContent = tr('menu.search'); }
 function setStatus(ok, key){ lastStatusKey = key; statusEl.classList.toggle('ok', ok); statusTxt.textContent = tr(key); }
 
 // WebSocket
@@ -1030,6 +1039,11 @@ btnAgain.addEventListener('click', () => { ensureAudio(); sendName(); currentLad
 btnCPU .addEventListener('click', () => { ensureAudio(); sendName(); leaveIfInGame(); currentLadder = null; send({t:'cpu'}); });
 btnCPU2.addEventListener('click', () => { ensureAudio(); sendName(); currentLadder = null; send({t:'cpu'}); });
 btnCancel.addEventListener('click', () => send({t:'cancel'}));
+if ($('btnSearchLadder')){
+  $('btnSearchLadder').addEventListener('click', () => {
+    startLadderFight(Math.min(ladderProg, RV.RIVALS.length - 1));
+  });
+}
 // en partida, el menú solo se ABRE no abandona; fuera de partida vuelve al lobby
 const inGame = () => !!(state && (state.phase === 'live' || state.phase === 'countdown'));
 menuBtn.addEventListener('click', () => { if (inGame()) showScreen('menu'); else send({t:'leave'}); });
@@ -1316,11 +1330,11 @@ async function playDemo(n){
 const TOUR_STEPS = [
   { key:'tour.welcome' },                 // sin objetivo: presentación a oscuras
   { id:'nameInput',   key:'tour.name' },
-  { id:'btnQueue',    key:'tour.search' },
-  { id:'btnFriend',   key:'tour.friend' },
   { id:'btnLadder',   key:'tour.ladder' },
-  { id:'btnBoard',    key:'tour.board' },
+  { id:'btnFriend',   key:'tour.friend' },
+  { id:'btnQueue',    key:'tour.search' },
   { id:'btnHelp',     key:'tour.help' },
+  { id:'btnBoard',    key:'tour.board' },
   { id:'btnSettings', key:'tour.settings' },
   { id:'langRow',     key:'tour.lang' },
 ];
@@ -1692,8 +1706,8 @@ let ascending = false;
 function ascentColor(destIdx){
   if (ladderLoop === 0) return null;
   const r = rivalAt(destIdx);
-  if (r && r.id === 'deepgreen') return 'green';
-  if (r && r.id === 'deepred') return 'red';
+  if (r && r.id === 'faraon_overtime') return 'green';
+  if (r && r.id === 'faraon_plagas') return 'red';
   return ladderLoop === 1 ? 'blue' : ladderLoop === 2 ? 'green' : 'red';
 }
 let skipNextScene = false;   // la escena ya cambio durante la subida: no cortar dos veces
@@ -1800,7 +1814,7 @@ btnRematch.addEventListener('click', () => { ensureAudio(); send({t:'rematch'});
 // tema visual: clase en <body> + fondo animado a juego; persiste en localStorage.
 // El catalogo de temas y el logro que pide cada uno viven en achievements.js
 function applyTheme(){
-  if (!ACH.themeOpen(theme)) theme = 'neon';   // candado: aun no lo has ganado
+  if (!ACH.themeOpen(theme)) theme = 'chesscom';   // candado: aun no lo has ganado
   for (const t of ACH.THEMES) document.body.classList.toggle('theme-' + t.id, theme === t.id);
   buildThemeGrid();
   if (window.RSBG && window.RSBG.setTheme) window.RSBG.setTheme(theme);
