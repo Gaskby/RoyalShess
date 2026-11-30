@@ -13,13 +13,17 @@
 
 /* TEMA Clásico inspirado en chess.com */
 body.theme-chesscom{
-  --bg:#312e2b; --bg-2:#272522; --panel:#262522; --panel-2:#302e2b; --line:#413e3a;
-  --ink:#f5f3ef; --ink-dim:#9e9c98;
+  --bg:#262421; --bg-2:#211f1c; --panel:#262522; --panel-2:#302e2b; --line:#43403b;
+  --ink:#f5f3ef; --ink-dim:#a3a09a; --acc-mid:#b8d48b;
   --white-acc:#ebecd0; --black-acc:#81b64c;
   --energy-a:#81b64c; --energy-b:#a3d160; --danger:#fa412d; --gold:#f7c631;
   --sq-light:#ebecd0; --sq-dark:#739552; --sel:#f5f682;
   --piece-w:#ffffff; --piece-w-glow:rgba(0,0,0,.5);
   --piece-b:#2b2926; --piece-b-glow:rgba(255,255,255,.28);
+  background:
+    radial-gradient(1200px 700px at 50% -10%, #383530 0%, transparent 60%),
+    radial-gradient(900px 600px at 100% 110%, #2d3325 0%, transparent 55%),
+    var(--bg);
 }
 body.theme-chesscom .board-wrap{ background:linear-gradient(180deg,#2a2825,#21201d); }
 body.theme-chesscom .sq .coord{ color:rgba(0,0,0,.3); }
@@ -29,7 +33,16 @@ body.theme-chesscom #cardW .efill{ background:linear-gradient(90deg,#cdd7a9,#ebe
 body.theme-chesscom #cardB .efill{ background:linear-gradient(90deg,#a3d160,#81b64c); box-shadow:0 0 10px rgba(129,182,76,.4); }
 body.theme-chesscom .rbeam.w{ background:rgba(255,255,255,.55); box-shadow:0 0 6px rgba(255,255,255,.4); }
 body.theme-chesscom .rbeam.b{ background:rgba(43,41,38,.5); box-shadow:0 0 6px rgba(0,0,0,.35); }
-body.theme-chesscom .playbtn{ background:linear-gradient(90deg,#81b64c,#a3d160); color:#14200a; box-shadow:0 0 24px rgba(129,182,76,.35); }
+body.theme-chesscom .playbtn{ font-family:'Outfit',system-ui,sans-serif; letter-spacing:.08em; background:linear-gradient(180deg,#8ac250,#6fa33c); color:#ffffff; text-shadow:0 1px 2px rgba(0,0,0,.38); box-shadow:0 4px 0 #4f7729, 0 8px 22px rgba(0,0,0,.38); }
+body.theme-chesscom .playbtn:hover{ filter:brightness(1.06); box-shadow:0 4px 0 #4f7729, 0 10px 26px rgba(129,182,76,.32); }
+body.theme-chesscom .playbtn:active{ transform:translateY(2px); box-shadow:0 2px 0 #4f7729, 0 4px 12px rgba(0,0,0,.35); }
+body.theme-chesscom .btn:hover{ border-color:#615d56; box-shadow:0 0 0 1px #615d56, 0 6px 18px rgba(0,0,0,.38); }
+body.theme-chesscom .tbtn.on{ border-color:#81b64c; color:#a3d160; box-shadow:0 0 10px rgba(129,182,76,.22); }
+body.theme-chesscom .code-input{ background:#1c1b18; }
+body.theme-chesscom .code-input:focus{ border-color:#81b64c; box-shadow:0 0 0 2px rgba(129,182,76,.25); }
+body.theme-chesscom .code-value{ color:#a3d160; text-shadow:none; }
+body.theme-chesscom .spinner{ border-top-color:#81b64c; box-shadow:none; }
+body.theme-chesscom .countdown span{ color:#ebecd0; text-shadow:0 4px 22px rgba(0,0,0,.65); }
 
 /* TEMA Terminal CRT: fosforo verde de 1997, el año en que Deep Blue vencio.
    Se desbloquea superando el modo pesadilla (rs-nightmare-done) */
@@ -229,6 +242,51 @@ body::before{
   font-family:'Chakra Petch'; font-weight:700; letter-spacing:.16em; font-size:clamp(20px,3.4vw,30px); text-transform:uppercase;
   background:linear-gradient(90deg,var(--white-acc),var(--acc-mid) 55%,var(--black-acc));
   -webkit-background-clip:text; background-clip:text; color:transparent; filter:drop-shadow(0 0 14px rgba(90,140,255,.25));
+}
+/* Logotipo camaleón: limpio/sólido en Clásico y Ártico; serif real en Madera y Oro; cyber/neón en Neón, Synthwave y CRT */
+body.theme-chesscom .brand h1,
+body.theme-chesscom .panelbig .title{
+  font-family:'Outfit',system-ui,sans-serif; font-weight:800; letter-spacing:.03em; text-transform:none;
+  background:none; -webkit-background-clip:border-box; background-clip:border-box;
+  color:#f5f3ef; filter:none; text-shadow:0 2px 10px rgba(0,0,0,.42);
+}
+body.theme-chesscom .brand .b-shess,
+body.theme-chesscom .panelbig .title .b-shess{ color:#81b64c; }
+
+body.theme-artico .brand h1,
+body.theme-artico .panelbig .title{
+  font-family:'Outfit',system-ui,sans-serif; font-weight:800; letter-spacing:.03em; text-transform:none;
+  background:none; -webkit-background-clip:border-box; background-clip:border-box;
+  color:#14212e; filter:none; text-shadow:none;
+}
+body.theme-artico .brand .b-shess,
+body.theme-artico .panelbig .title .b-shess{ color:#0e7490; }
+
+body.theme-madera .brand h1,
+body.theme-madera .panelbig .title{
+  font-family:'Cinzel',Georgia,serif; font-weight:800; letter-spacing:.08em;
+  background:none; -webkit-background-clip:border-box; background-clip:border-box;
+  color:#f2e6d2; filter:none; text-shadow:0 2px 12px rgba(0,0,0,.55);
+}
+body.theme-madera .brand .b-shess,
+body.theme-madera .panelbig .title .b-shess{ color:#d9a441; }
+
+body.theme-oro .brand h1,
+body.theme-oro .panelbig .title{
+  font-family:'Cinzel',Georgia,serif; font-weight:800; letter-spacing:.09em;
+  background:none; -webkit-background-clip:border-box; background-clip:border-box;
+  color:#fff6dd; filter:none; text-shadow:0 2px 16px rgba(255,215,106,.22);
+}
+body.theme-oro .brand .b-shess,
+body.theme-oro .panelbig .title .b-shess{ color:#ffd76a; }
+
+body.theme-crt .brand h1,
+body.theme-crt .panelbig .title{
+  filter:drop-shadow(0 0 14px rgba(51,255,136,.45));
+}
+body.theme-synthwave .brand h1,
+body.theme-synthwave .panelbig .title{
+  filter:drop-shadow(0 0 18px rgba(255,45,149,.45));
 }
 .brand small{ color:var(--ink-dim); letter-spacing:.28em; font-size:11px; text-transform:uppercase; }
 .controls{ display:flex; gap:8px; align-items:center; }
