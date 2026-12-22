@@ -136,7 +136,7 @@
     b: { spark: '#fff099', core: '#ffa226', edge: '#ff3b6b', fill: 'rgba(255,59,107,0.18)', stroke: '#ff496c' },
   };
 
-  let currentStyle = 'hypr_vec';
+  let currentStyle = 'hypr_var';
   const CACHE = {};
 
   function escXml(s) {
@@ -149,7 +149,7 @@
     if (id === 'hypr_vec' || id === 'hypr_mat' || id === 'hypr_rog' || id === 'hypr_var') {
       currentStyle = id;
     } else {
-      currentStyle = 'hypr_vec';
+      currentStyle = 'hypr_var';
     }
   }
 
@@ -255,10 +255,10 @@
 
     const pal = PAL[s];
     let body = '';
-    if (st === 'hypr_var') body = renderVar(type, pal);
+    if (st === 'hypr_vec') body = renderVec(type, pal);
     else if (st === 'hypr_rog') body = renderRog(type, pal, lang);
     else if (st === 'hypr_mat') body = renderMat(type, pal);
-    else body = renderVec(type, pal);
+    else body = renderVar(type, pal);
 
     const out = `<svg class="ascii-svg ascii-${s}" viewBox="0 0 100 100" aria-hidden="true">${body}</svg>`;
     CACHE[key] = out;

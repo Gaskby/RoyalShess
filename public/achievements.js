@@ -68,10 +68,10 @@
     { id: 'oro',    needs: 'pesadilla' },
   ];
   const THEMES = [
+    { id: 'hypr_var' },
     { id: 'hypr_vec' },
     { id: 'hypr_mat' },
     { id: 'hypr_rog' },
-    { id: 'hypr_var' },
   ];
 
   let got = {};

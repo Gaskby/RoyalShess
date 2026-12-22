@@ -48,7 +48,7 @@ let musicStyle = localStorage.getItem('rs-mstyle') === 'ambient' ? 'ambient' : '
 if (new URLSearchParams(location.search).get('music') === 'ambient') musicStyle = 'ambient';
 // UI fija en Hyprland; los 4 estilos de piezas viven en ACH.THEMES (hypr_vec / hypr_mat / hypr_rog / hypr_var)
 const urlPieceStyle = new URLSearchParams(location.search).get('theme');
-let theme = urlPieceStyle || localStorage.getItem('rs-theme') || 'hypr_vec';
+let theme = urlPieceStyle || localStorage.getItem('rs-theme') || 'hypr_var';
 const isHyprTheme = (t) => String(t || '').startsWith('hypr');
 
 function pieceMarkup(type, side){
@@ -1931,7 +1931,7 @@ btnRematch.addEventListener('click', () => { ensureAudio(); send({t:'rematch'});
 // tema visual: clase en <body> + fondo animado a juego; persiste en localStorage.
 // El catalogo de temas y el logro que pide cada uno viven en achievements.js
 function applyTheme(){
-  if (!ACH.themeOpen(theme)) theme = 'hypr_vec';
+  if (!ACH.themeOpen(theme)) theme = 'hypr_var';
   ['chesscom','neon','madera','synthwave','crt','artico','oro'].forEach(id => {
     document.body.classList.remove('theme-' + id);
   });
