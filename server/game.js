@@ -131,19 +131,9 @@ class Game {
     return false;
   }
 
-  // Peaje de torre:
-  
+  // Peaje de torre (ejecutado en el motor C -> WebAssembly: PeajeTorre / CarrilTorreCheck)
   _rookLineToll(fr, fc, tr, tc) {
-    // solo los trayectos rectos/diagonales tienen casillas intermedias el caballo salta
-    if (!(fr === tr || fc === tc || Math.abs(tr - fr) === Math.abs(tc - fc))) return 0;
-    const dr = Math.sign(tr - fr), dc = Math.sign(tc - fc);
-    let toll = 0;
-    let rr = fr + dr, cc = fc + dc;
-    while (rr !== tr || cc !== tc) {
-      if (this._rookAttacks(rr, cc, fr, fc)) toll += ROOK_TOLL;
-      rr += dr; cc += dc;
-    }
-    return toll;
+    return E.rookLineToll(this.board, fr, fc, tr, tc, LINE_LEN, ROOK_TOLL);
   }
 
   // ids de las piezas rivales que están atacando al rey de color
@@ -210,26 +200,21 @@ class Game {
       if (cs == null || now - cs < GRACE_MS) return { ok: false, reason: 'rey-protegido' };
     }
 
-    // COSTE del movimiento
-    const surcharge = E.inCheck(this.board, color) ? CHECK_SURCHARGE : 0;
-    let base = this.moveCost[p.type];
-    // Dama: 1 menos por cada captura acumulada, sin bajar del suelo o de su
-    // coste base si la sala lo puso aún más barato.
-    if (p.type === 'q') base = Math.max(Math.min(QUEEN_MIN, this.moveCost.q), base - (this.queenStreak.get(p.id) || 0));
-    let cost = base + surcharge;
-    // Peón movido de forma SEGUIDA: +1 acumulativo por cada repetición del mismo peón.
-    if (p.type === 'p' && this.lastMoveId[color] === p.id) cost += this.moveStreak[color];
-    // Caballo: si venía de comer y este movimiento NO come, cuesta 1 menos.
-    if (p.type === 'n' && !target && this.knightDiscount.has(p.id)) cost -= 1;
-    // Peaje de torre: cruzar el carril activo de cualquier torre cuesta extra.
-    let lineToll = this._rookLineToll(fr, fc, tr, tc);
-    cost += lineToll;
-    if (cost < 0) cost = 0;
-
-    // Recaptura gratis: te comieron una pieza protegida y respondes comiendo
+    // COSTE del movimiento y recaptura gratis (calculados en C -> WebAssembly: CosteMovimiento / PeajeTorre)
     const coupon = this.freeRecapture[color];
     const freeRecap = !!(coupon && target && tr === coupon.r && tc === coupon.c && target.id === coupon.id);
-    if (freeRecap) { cost = 0; lineToll = 0; }
+    let lineToll = freeRecap ? 0 : this._rookLineToll(fr, fc, tr, tc);
+    const cost = E.computeMoveCost(this.board, color, fr, fc, tr, tc, {
+      baseCost: this.moveCost[p.type],
+      checkSurcharge: CHECK_SURCHARGE,
+      pawnStreak: (p.type === 'p' && this.lastMoveId[color] === p.id) ? this.moveStreak[color] : 0,
+      knightDiscount: p.type === 'n' && this.knightDiscount.has(p.id),
+      queenStreak: p.type === 'q' ? (this.queenStreak.get(p.id) || 0) : 0,
+      queenMin: QUEEN_MIN,
+      lineLen: LINE_LEN,
+      rookToll: ROOK_TOLL,
+      freeRecap,
+    });
 
     if (this.energy[color] < cost) return { ok: false, reason: 'sin-energia' };
 
@@ -281,56 +266,34 @@ class Game {
     return { ok: true, captured: !!target, capturedKing, cost, toll: lineToll, free: freeRecap };
   }
 
-  // Las casillas vacías y la torre sin mover ya las validó genMoves.
+  // Enroque, ataque y defensa validados en C -> WebAssembly (EnroqueValido / CasillaAtacada / CasillaDefendida)
   _castleAllowed(color, r, fc, tc) {
-    if (E.inCheck(this.board, color)) return false;
-    const step = tc > fc ? 1 : -1;
-    const king = this.board[r][fc];
-    for (let cc = fc + step; ; cc += step) {
-      const saved = this.board[r][cc];      
-      this.board[r][cc] = king;              
-      this.board[r][fc] = null;
-      const attacked = E.inCheck(this.board, color);
-      this.board[r][fc] = king;            
-      this.board[r][cc] = saved;
-      if (attacked) return false;
-      if (cc === tc) break;
-    }
-    return true;
+    return E.castleAllowed(this.board, color, r, fc, tc);
   }
 
-  // alguna pieza de ese color ataca la casilla dada
   _sqAttacked(color, r, c) {
-    for (let rr = 0; rr < 8; rr++) for (let cc = 0; cc < 8; cc++) {
-      const q = this.board[rr][cc];
-      if (!q || q.color !== color) continue;
-      for (const m of E.genMoves(this.board, rr, cc)) if (m.r === r && m.c === c) return true;
-    }
-    return false;
+    return E.sqAttacked(this.board, color, r, c);
   }
 
-  // alguna OTRA pieza del color defiende la casilla ocupada por una pieza suya.
-  // truco: se pone temporalmente una pieza enemiga ahi para que las propias la vean
   _sqDefended(color, r, c) {
-    const saved = this.board[r][c];
-    this.board[r][c] = { type: 'p', color: color === 'w' ? 'b' : 'w', id: -9 };
-    const def = this._sqAttacked(color, r, c);
-    this.board[r][c] = saved;
-    return def;
+    return E.sqDefended(this.board, color, r, c);
   }
 
-  // coste real de una jugada de la CPU, replicando los descuentos, rachas,
-  // peajes y cupón de applyMove para no intentar jugadas que serían rechazadas
-  _estimateCost(color, p, fr, fc, tr, tc, target, surcharge) {
+  // coste real de una jugada de la CPU (calculado en C -> WebAssembly: CosteMovimiento)
+  _estimateCost(color, p, fr, fc, tr, tc, target, _surcharge) {
     const coupon = this.freeRecapture[color];
-    if (coupon && target && tr === coupon.r && tc === coupon.c && target.id === coupon.id) return 0;
-    let base = this.moveCost[p.type];
-    if (p.type === 'q') base = Math.max(Math.min(QUEEN_MIN, this.moveCost.q), base - (this.queenStreak.get(p.id) || 0));
-    let cost = base + surcharge;
-    if (p.type === 'p' && this.lastMoveId[color] === p.id) cost += this.moveStreak[color];
-    if (p.type === 'n' && !target && this.knightDiscount.has(p.id)) cost -= 1;
-    cost += this._rookLineToll(fr, fc, tr, tc);
-    return cost < 0 ? 0 : cost;
+    const freeRecap = !!(coupon && target && tr === coupon.r && tc === coupon.c && target.id === coupon.id);
+    return E.computeMoveCost(this.board, color, fr, fc, tr, tc, {
+      baseCost: this.moveCost[p.type],
+      checkSurcharge: CHECK_SURCHARGE,
+      pawnStreak: (p.type === 'p' && this.lastMoveId[color] === p.id) ? this.moveStreak[color] : 0,
+      knightDiscount: p.type === 'n' && this.knightDiscount.has(p.id),
+      queenStreak: p.type === 'q' ? (this.queenStreak.get(p.id) || 0) : 0,
+      queenMin: QUEEN_MIN,
+      lineLen: LINE_LEN,
+      rookToll: ROOK_TOLL,
+      freeRecap,
+    });
   }
 
   // peor réplica inmediata del rival sobre la posición ACTUAL del tablero

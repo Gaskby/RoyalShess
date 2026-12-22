@@ -387,7 +387,8 @@
         layer.appendChild(el);
         els.set(p.id, el);
       }
-      el.textContent = host.glyph[p.type];
+      if (window.RSAscii && window.RSAscii.isHypr()) el.innerHTML = window.RSAscii.svg(p.type, p.color);
+      else el.textContent = host.glyph[p.type];
       el.style.transform = `translate(${c * 100}%, ${r * 100}%)`;
     }
     for (const [id, el] of els) {
@@ -489,8 +490,9 @@
     const row = $('tutCosts');
     if (!row) return;
     const C = ENG().MOVE_COST;
+    const hypr = window.RSAscii && window.RSAscii.isHypr();
     row.innerHTML = ['p', 'n', 'b', 'r', 'q', 'k']
-      .map((t) => '<span class="tut-chip"><i>' + host.glyph[t] + '</i>' + C[t] + '</span>').join('');
+      .map((t) => '<span class="tut-chip"><i>' + (hypr ? window.RSAscii.svg(t, 'w') : host.glyph[t]) + '</i>' + C[t] + '</span>').join('');
   }
 
   // === EL PEON QUE HABLA =================================================

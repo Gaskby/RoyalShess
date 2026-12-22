@@ -14,35 +14,37 @@
    Al desplegar cambios conviene subir VERSION: borra las caches viejas de
    golpe. Ya no es lo unico que nos salva (el codigo va a red primero, ver
    mas abajo), pero deja el disco limpio entre versiones. */
-const VERSION = 'v10';
+const VERSION = 'v15';
 const SHELL = `royalshess-shell-${VERSION}`;
 const RUNTIME = `royalshess-runtime-${VERSION}`;
 const FONTS = `royalshess-fonts-${VERSION}`;
 
-// El shell minimo para pintar algo util. Las imagenes de los rivales y los
-// morphicons NO estan aqui a proposito: pesan y se cachean solas al usarse.
+// El shell minimo para pintar algo util (rutas relativas para soportar subcarpetas).
 const SHELL_URLS = [
-  '/',
-  '/index.html',
-  '/style.css',
-  '/favicon.svg',
-  '/manifest.webmanifest',
-  '/config.js',
-  '/rivals.js',
-  '/achievements.js',
-  '/icons.js',
-  '/emotes.js',
-  '/i18n.js',
-  '/engine.js',
-  '/replay.js',
-  '/tutorial.js',
-  '/coach.js',
-  '/bgfx.js',
-  '/music.js',
-  '/client.js',
-  '/morph.js',
-  '/icons/icon-192.png',
-  '/icons/icon-512.png',
+  './',
+  './index.html',
+  './style.css',
+  './favicon.svg',
+  './manifest.webmanifest',
+  './config.js',
+  './rivals.js',
+  './achievements.js',
+  './icons.js',
+  './emotes.js',
+  './i18n.js',
+  './engine.js',
+  './ajedrez.wasm',
+  './ascii-pieces.js',
+  './local-server.js',
+  './replay.js',
+  './tutorial.js',
+  './coach.js',
+  './bgfx.js',
+  './music.js',
+  './client.js',
+  './morph.js',
+  './icons/icon-192.png',
+  './icons/icon-512.png',
 ];
 
 // Rutas que jamas se cachean: son estado del servidor, no cliente.

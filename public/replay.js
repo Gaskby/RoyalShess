@@ -141,7 +141,8 @@
       $('rpPieces').appendChild(el);
       rp.els.set(piece.id, el);
     }
-    el.textContent = host.glyph[piece.type];
+    if (window.RSAscii && window.RSAscii.isHypr()) el.innerHTML = window.RSAscii.svg(piece.type, piece.color);
+    else el.textContent = host.glyph[piece.type];
     const d = disp(r, c);
     el.style.transform = `translate(${d.dc*100}%, ${d.dr*100}%)`;
   }

@@ -54,6 +54,7 @@
     // SERVIDOR
     server: {
       port: 3000,   // puerto se puede sobrescribir con la variable PORT
+      remoteWs: 'wss://royalshess.com',   // servidor online usado desde embeds estaticos (Itch.io)
       tickHz: 15,   // veces por segundo que el servidor reparte el estado
       reconnectSeconds: 20,   // si se cae tu conexión, tienes este tiempo para volver
                                  // a la MISMA partida que queda en pausa mientras tanto

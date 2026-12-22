@@ -8,6 +8,7 @@
     "start": "node server/index.js",
     "dev": "node --watch server/index.js",
     "build": "node build.js",
+    "build:itch": "node build.js --itch",
     "start:prod": "node build.js && node server/index.js",
     "deploy": "git pull && npm install && npm run build && pm2 restart royalshess"
   },

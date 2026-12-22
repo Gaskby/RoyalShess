@@ -624,6 +624,12 @@ body.grabbing, body.grabbing .sq{ cursor:grabbing; }
 .sw.t-crt{       --a:#0a3a1e; --b:#04220f; --c:#33ff88; --pw:#c9ffe2; }
 .sw.t-artico{    --a:#f4f9fd; --b:#a9c6dd; --c:#0e7490; --pw:#ffffff; }
 .sw.t-oro{       --a:#2a2113; --b:#16110a; --c:#ffd76a; --pw:#fff6dd; }
+.sw.t-hypr,
+.sw.t-hypr_vec,
+.sw.t-hypr_mat,
+.sw.t-hypr_rog,
+.sw.t-hypr_var{  --a:#131728; --b:#090b13; --c:#57f2ff; --pw:#57f2ff; }
+.sw .sw-g .ascii-svg{ width:36px; height:36px; filter:drop-shadow(0 0 4px rgba(87,242,255,.75)); }
 
 /* pantalla de logros: misma fila que la escalera, con icono en vez de retrato */
 .ach-tally{ font-family:'Chakra Petch'; font-weight:700; color:var(--gold); }
@@ -1526,3 +1532,440 @@ body.theme-oro{      --cz-shade:#d7b76a; --cz-ink:#241a02; }
 /* el objetivo cumplido da un bote: es el premio de la leccion */
 .tut-goal.pop{ animation:goalpop .45s cubic-bezier(.2,1.6,.4,1); }
 @keyframes goalpop{ 0%{ transform:scale(.92); } 55%{ transform:scale(1.05); } 100%{ transform:scale(1); } }
+
+/* =========================================================================
+   TEMA HYPRASCII (Arch + Hyprland Tiling WM + Piezas ASCII Effulgence)
+   Aislado 100% bajo body.theme-hypr para no tocar ningun tema existente.
+   ========================================================================= */
+#hyprBtn{ font-family:'JetBrains Mono',ui-monospace,Consolas,monospace; font-weight:700; letter-spacing:.04em; }
+#hyprBtn.on{ border-color:#57f2ff; color:#57f2ff; box-shadow:0 0 10px rgba(87,242,255,.25); }
+
+body.theme-hypr{
+  --bg:#080910; --bg-2:#0b0d17; --panel:#0e101c; --panel-2:#131626; --line:#292f47;
+  --ink:#cfd8f7; --ink-dim:#667099; --acc-mid:#bb9af7;
+  --white-acc:#57f2ff; --black-acc:#ff3b6b;
+  --energy-a:#57f2ff; --energy-b:#7aa2f7; --danger:#ff3b6b; --gold:#ffa226;
+  --sq-light:#131728; --sq-dark:#090b13; --sel:#57f2ff; --radius:5px;
+  --piece-w:#57f2ff; --piece-w-glow:rgba(87,242,255,.85);
+  --piece-b:#ffa226; --piece-b-glow:rgba(255,59,107,.85);
+  --cz-shade:#7aa2f7; --cz-ink:#080910;
+  font-family:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  background:#07080f;
+}
+body.theme-hypr::before{
+  background-size:28px 28px; opacity:.11;
+}
+body.theme-hypr .brand h1,
+body.theme-hypr .panelbig .title,
+body.theme-hypr .btn,
+body.theme-hypr .playbtn,
+body.theme-hypr .resumebtn,
+body.theme-hypr .pname,
+body.theme-hypr .badge-check,
+body.theme-hypr .energy-num,
+body.theme-hypr .stat .v,
+body.theme-hypr .clock,
+body.theme-hypr .legend h3,
+body.theme-hypr .chip b,
+body.theme-hypr .toast,
+body.theme-hypr .banner,
+body.theme-hypr .result,
+body.theme-hypr .searching-txt,
+body.theme-hypr .countdown span,
+body.theme-hypr .code-input,
+body.theme-hypr .sw-name,
+body.theme-hypr .lrow .ln,
+body.theme-hypr .ldesc .lplay,
+body.theme-hypr .rival-quote .rq-name{
+  font-family:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+
+/* --- Waybar superior --- */
+body.theme-hypr .topbar{
+  background:rgba(13,15,26,.94); border:1.5px solid var(--line); border-radius:5px;
+  padding:7px 12px; margin-bottom:14px;
+}
+body.theme-hypr .brand h1{
+  font-size:16px; letter-spacing:.06em; text-transform:none;
+  background:none; -webkit-background-clip:border-box; background-clip:border-box;
+  color:var(--ink); filter:none;
+}
+body.theme-hypr .brand h1::before{
+  content:"[RS] "; color:var(--white-acc);
+}
+body.theme-hypr .brand .b-shess{ color:var(--white-acc); }
+body.theme-hypr .brand small{
+  letter-spacing:.08em; font-size:11px; text-transform:lowercase; color:var(--ink-dim);
+}
+body.theme-hypr .brand small::before{ content:"// "; }
+body.theme-hypr .status{
+  background:var(--bg); border:1px solid var(--line); border-radius:4px;
+  padding:4px 8px; font-size:11px; letter-spacing:.05em; text-transform:lowercase;
+}
+body.theme-hypr .status .led{ border-radius:2px; width:7px; height:7px; }
+body.theme-hypr .btn{
+  border-radius:4px; letter-spacing:.05em; font-size:12px; padding:7px 11px;
+  background:var(--panel-2); border:1px solid var(--line); box-shadow:none;
+}
+body.theme-hypr .btn:hover{
+  border-color:var(--white-acc); color:var(--white-acc); box-shadow:none;
+}
+body.theme-hypr .lang-row{
+  top:max(21px, calc(env(safe-area-inset-top) + 10px));
+  left:max(24px, calc(env(safe-area-inset-left) + 12px));
+}
+
+/* --- Ventanas Tiling Hyprland (tarjetas + cabeceras tipo terminal) --- */
+body.theme-hypr .pcard{
+  background:rgba(14,16,28,.94); border:1.5px solid var(--line); border-radius:5px;
+  padding:12px 14px;
+}
+body.theme-hypr #sideTop .pcard::before,
+body.theme-hypr #sideBottom .pcard::before{
+  display:block; font-size:10px; color:var(--ink-dim); letter-spacing:.04em;
+  border-bottom:1px solid #1c2033; padding-bottom:5px; margin-bottom:10px;
+}
+body.theme-hypr #sideTop .pcard::before{ content:"~/hypr/rival_node"; }
+body.theme-hypr #sideBottom .pcard::before{ content:"~/hypr/local_player"; }
+body.theme-hypr .dot{ border-radius:2px; width:9px; height:9px; }
+body.theme-hypr .rival-face{
+  width:38px; height:38px; border-radius:4px; border:1.5px solid var(--black-acc); object-fit:cover;
+}
+body.theme-hypr .pname{ font-size:13.5px; letter-spacing:.05em; }
+body.theme-hypr .badge-check{ border-radius:3px; letter-spacing:.06em; }
+body.theme-hypr .ebar{
+  height:14px; border-radius:3px; background:#05060b; border:1px solid var(--line);
+}
+body.theme-hypr .efill{ border-radius:2px; }
+body.theme-hypr #cardW .efill{
+  background:linear-gradient(90deg,#38bdf8,#57f2ff); box-shadow:0 0 10px rgba(87,242,255,.45);
+}
+body.theme-hypr #cardB .efill{
+  background:linear-gradient(90deg,#ffa226,#ff3b6b); box-shadow:0 0 10px rgba(255,59,107,.45);
+}
+body.theme-hypr .ebar .ticks i{ border-right:2px solid #0e101c; }
+
+/* --- Reloj + Tablero con borde activo Hyprland y trama ASCII Effulgence --- */
+body.theme-hypr .clock{
+  border-radius:4px; background:rgba(13,15,26,.95); border:1.5px solid var(--line);
+  font-size:clamp(22px,4vw,30px); padding:5px 16px; color:var(--gold); box-shadow:none;
+}
+body.theme-hypr .clock::before{
+  content:"CLK "; font-size:.55em; color:var(--ink-dim); letter-spacing:.08em;
+}
+body.theme-hypr .board-wrap{
+  border-radius:6px; padding:8px;
+  border:2px solid transparent;
+  background:
+    linear-gradient(180deg,#0b0d17,#070810) padding-box,
+    linear-gradient(135deg,#57f2ff,#7aa2f7 50%,#bb9af7) border-box;
+  box-shadow:0 20px 60px rgba(0,0,0,.75), 0 0 22px rgba(87,242,255,.12);
+}
+body.theme-hypr .board-wrap.danger{
+  background:
+    linear-gradient(180deg,#140910,#09060c) padding-box,
+    linear-gradient(135deg,#ff3b6b,#ffa226) border-box;
+}
+body.theme-hypr .board-wrap.danger::after{ border-radius:5px; }
+body.theme-hypr .grid{ border-radius:3px; inset:8px; }
+body.theme-hypr .pieces, body.theme-hypr .emotes{ inset:8px; }
+
+/* Trama tenue de puntos ASCII (. :) en casillas oscuras como Effulgence */
+body.theme-hypr .sq.dark::before{
+  content:""; position:absolute; inset:0; pointer-events:none; opacity:.22;
+  background-image:radial-gradient(#667099 1px, transparent 1px);
+  background-size:9px 9px;
+}
+body.theme-hypr .sq .coord{
+  color:#4f587d; font-size:9.5px; font-family:'JetBrains Mono',monospace;
+}
+body.theme-hypr .sq.sel::after{
+  box-shadow:inset 0 0 0 2px var(--white-acc); background:rgba(87,242,255,.12);
+}
+body.theme-hypr .sq.lastmove{
+  background-image:linear-gradient(rgba(122,162,247,.11),rgba(122,162,247,.11));
+}
+/* Recaptura gratis en el tablero: corchete terminal [0] en vez de marco amarillo brillante */
+body.theme-hypr .sq.freecap::before{
+  inset:2px; border-radius:2px; border:1.5px dashed #73daca;
+  background:rgba(115,218,202,.09); box-shadow:none;
+}
+body.theme-hypr .sq.freecap::after{
+  content:"[0]"; position:absolute; top:2px; left:3px; pointer-events:none;
+  font-family:'JetBrains Mono',monospace; font-weight:800; font-size:9.5px;
+  color:#73daca; text-shadow:0 0 6px rgba(115,218,202,.8); z-index:4;
+}
+
+/* Destinos estilo ajedrez.c: [*] para mover, [x] para comer, [-] si falta energia */
+body.theme-hypr .hint{
+  width:100%; height:100%; border-radius:0; background:transparent; border:0;
+  display:flex; align-items:center; justify-content:center;
+}
+body.theme-hypr .hint::after{
+  content:"[*]"; font-family:'JetBrains Mono',monospace; font-weight:800;
+  font-size:clamp(11px,1.8vw,15px); color:var(--white-acc);
+  text-shadow:0 0 8px rgba(87,242,255,.75);
+}
+body.theme-hypr .hint.poor::after{
+  content:"[-]"; color:rgba(255,59,107,.65); text-shadow:none;
+}
+body.theme-hypr .hint.cap{
+  width:auto; height:auto; inset:3px; border:1.5px dashed var(--danger); border-radius:3px;
+  align-items:flex-start; justify-content:flex-end; padding:1px 3px;
+}
+body.theme-hypr .hint.cap::after{
+  content:"[x]"; font-size:10px; color:var(--danger); text-shadow:0 0 6px rgba(255,59,107,.8);
+}
+body.theme-hypr .hint.cap.poor{ border-color:rgba(255,59,107,.4); }
+
+/* Carril de torre en guiones ASCII luminosos */
+body.theme-hypr .rbeam.h{
+  height:2px; background:repeating-linear-gradient(90deg, currentColor 0 6px, transparent 6px 11px);
+  box-shadow:none;
+}
+body.theme-hypr .rbeam.v{
+  width:2px; background:repeating-linear-gradient(180deg, currentColor 0 6px, transparent 6px 11px);
+  box-shadow:none;
+}
+body.theme-hypr .rbeam.w{ color:rgba(87,242,255,.7); }
+body.theme-hypr .rbeam.b{ color:rgba(255,59,107,.7); }
+
+/* --- Piezas ASCII multicolor (ascii-pieces.js) --- */
+body.theme-hypr .piece{ text-shadow:none; }
+body.theme-hypr .piece > span{
+  width:92%; height:92%; display:flex; align-items:center; justify-content:center;
+}
+.ascii-svg{ width:100%; height:100%; display:block; overflow:visible; }
+body.theme-hypr .ascii-w{
+  filter:drop-shadow(0 0 3.5px rgba(87,242,255,.85)) drop-shadow(0 0 10px rgba(122,162,247,.38));
+}
+body.theme-hypr .ascii-b{
+  filter:drop-shadow(0 0 3.5px rgba(255,162,38,.9)) drop-shadow(0 0 10px rgba(255,59,107,.45));
+}
+body.theme-hypr .piece.checker .ascii-svg text{ fill:#ffe0e8; }
+body.theme-hypr .piece.checker .ascii-svg path,
+body.theme-hypr .piece.checker .ascii-svg circle,
+body.theme-hypr .piece.checker .ascii-svg line{ stroke:#ff2d4a; }
+body.theme-hypr .piece.checker .ascii-svg{
+  filter:drop-shadow(0 0 5px #ff2d4a) drop-shadow(0 0 14px #ff2d4a);
+}
+body.theme-hypr .dpiece .ascii-svg,
+body.theme-hypr .tpiece .ascii-svg,
+body.theme-hypr .rp-piece .ascii-svg{ width:92%; height:92%; }
+body.theme-hypr .dpiece,
+body.theme-hypr .tpiece,
+body.theme-hypr .rp-piece{ text-shadow:none; }
+body.theme-hypr .chip .g,
+body.theme-hypr .cfg-name .g,
+body.theme-hypr .tut-chip i{
+  display:inline-flex; align-items:center; justify-content:center; width:22px; height:22px;
+}
+
+/* --- Costes tipo keycaps (sin el parrafo tecnico "El servidor valida todo") --- */
+body.theme-hypr .legend{
+  background:rgba(14,16,28,.94); border:1.5px solid var(--line); border-radius:5px; padding:11px 13px;
+}
+body.theme-hypr .legend h3{ font-size:10.5px; letter-spacing:.08em; }
+body.theme-hypr .legend p{ display:none; }
+body.theme-hypr .chip{
+  border-radius:4px; background:#090b13; border:1px solid var(--line); padding:4px 8px; font-size:12px;
+}
+
+/* --- Layout 16:9 Tiling WM en escritorio / Itch.io --- */
+@media (min-width:960px){
+  body.theme-hypr .app{
+    max-width:1360px; padding-top:12px; padding-bottom:18px;
+  }
+  body.theme-hypr .stage{
+    grid-template-columns:minmax(240px, 295px) auto minmax(240px, 295px);
+    grid-template-rows:auto 1fr;
+    align-items:start;
+    justify-content:center;
+    gap:14px;
+  }
+  body.theme-hypr .side-top{
+    grid-column:1; grid-row:1 / 3; width:100%;
+  }
+  body.theme-hypr .board-col{
+    grid-column:2; grid-row:1 / 3;
+  }
+  body.theme-hypr .board-wrap{
+    width:min(50vw, 75dvh, 600px);
+  }
+  body.theme-hypr .side-bottom{
+    grid-column:3; grid-row:1; width:100%;
+  }
+  body.theme-hypr .legend{
+    grid-column:3; grid-row:2; width:100%;
+  }
+  body.theme-hypr .legend .row{
+    display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:6px;
+  }
+}
+
+@media (max-width:640px){
+  .lang-row{ gap:4px; }
+  .lang-row .tbtn{ padding:4px 7px; font-size:10px; }
+  body.theme-hypr .topbar{ padding:8px 10px; row-gap:11px; }
+  body.theme-hypr .lang-row{
+    top:max(17px, calc(env(safe-area-inset-top) + 7px));
+    left:max(18px, calc(env(safe-area-inset-left) + 10px));
+  }
+  body.theme-hypr .brand h1{ font-size:14.5px; }
+}
+
+/* --- Scrollbars oscuras minimalistas estilo Hyprland (adios barra blanca Windows) --- */
+body.theme-hypr,
+body.theme-hypr *{
+  scrollbar-width:thin;
+  scrollbar-color:#363f63 #070810;
+}
+body.theme-hypr ::-webkit-scrollbar{ width:5px; height:5px; }
+body.theme-hypr ::-webkit-scrollbar-track{ background:#070810; border-radius:2px; }
+body.theme-hypr ::-webkit-scrollbar-thumb{ background:#363f63; border-radius:2px; }
+body.theme-hypr ::-webkit-scrollbar-thumb:hover{ background:#57f2ff; }
+body.theme-hypr ::-webkit-scrollbar-button{ display:none; width:0; height:0; }
+
+/* --- Consola stdout integrada dentro de ~/hypr/rival_node (sin foto duplicada ni caja suelta) --- */
+.rival-tty{ display:none; }
+body.theme-hypr .taunt{ display:none !important; }
+body.theme-hypr .rival-tty.on{
+  display:block; margin-top:10px; padding:7px 9px;
+  background:#070810; border:1px solid #1e2438; border-left:2px solid var(--black-acc);
+  border-radius:3px; font-size:11.5px; line-height:1.45; color:#cfd8f7;
+}
+body.theme-hypr .rival-tty.on::before{
+  content:"tty0> "; color:var(--black-acc); font-weight:700;
+}
+body.theme-hypr .rival-tty.on::after{
+  content:"_"; color:var(--black-acc); margin-left:2px; animation:cursorblink .75s steps(1) infinite;
+}
+
+/* --- Toasts y avisos (recaptura gratis, sin energia, peaje) estilo mako / dunst oscuro --- */
+body.theme-hypr .toast{
+  top:64px;
+  background:rgba(9,11,19,.96); color:var(--danger);
+  border:1px solid var(--danger); border-left:3px solid var(--danger);
+  border-radius:3px; box-shadow:0 10px 28px rgba(0,0,0,.75);
+  font-size:12px; font-weight:700; letter-spacing:.06em; padding:7px 14px;
+}
+body.theme-hypr .toast::before{
+  content:"[!] "; opacity:.9;
+}
+body.theme-hypr .toast.good{
+  background:rgba(9,11,19,.96); color:#73daca;
+  border-color:#73daca; border-left:3px solid #73daca;
+  box-shadow:0 10px 28px rgba(0,0,0,.75);
+}
+body.theme-hypr .toast.good::before{
+  content:"[OK] "; color:#57f2ff; opacity:1;
+}
+@media (min-width:960px){
+  body.theme-hypr .toast{
+    left:auto; right:24px; top:66px; transform:translateY(-8px);
+  }
+  body.theme-hypr .toast.show{
+    transform:translateY(0);
+  }
+}
+body.theme-hypr .banner{
+  background:rgba(9,11,19,.96); border:1px solid var(--gold); border-left:3px solid var(--gold);
+  border-radius:3px; box-shadow:0 10px 28px rgba(0,0,0,.75); font-size:12px;
+}
+body.theme-hypr .banner::before{ border-radius:2px; box-shadow:none; }
+
+/* --- Lanzador flotante Rofi / Wofi y botones de terminal (cero ladrillos amarillos) --- */
+body.theme-hypr .overlay{
+  background:rgba(5,6,11,.82); backdrop-filter:none;
+}
+body.theme-hypr .panelbig{
+  background:
+    linear-gradient(180deg,#0e101c,#0a0c15) padding-box,
+    linear-gradient(135deg,#57f2ff,#bb9af7) border-box;
+  border:2px solid transparent; border-radius:6px;
+  box-shadow:0 28px 80px rgba(0,0,0,.85);
+  padding:28px 26px;
+}
+body.theme-hypr .panelbig .title{
+  background:none; -webkit-background-clip:border-box; background-clip:border-box;
+  color:var(--white-acc); filter:none; text-transform:none; letter-spacing:.04em;
+  font-size:clamp(22px,4.5vw,32px);
+}
+body.theme-hypr .panelbig .title::before{ content:"> "; color:var(--acc-mid); }
+body.theme-hypr .panelbig .sub{ letter-spacing:.12em; font-size:11px; }
+body.theme-hypr .code-input{
+  border-radius:4px; background:#070810; font-size:16px; letter-spacing:.12em;
+}
+body.theme-hypr .playbtn,
+body.theme-hypr .ldesc .lplay,
+body.theme-hypr .tour-next{
+  border-radius:4px;
+  background:rgba(87,242,255,.10);
+  color:var(--white-acc);
+  border:1px solid var(--white-acc);
+  box-shadow:none;
+  text-shadow:none;
+  letter-spacing:.08em;
+  font-size:13.5px;
+  padding:11px 26px;
+}
+body.theme-hypr .playbtn::before,
+body.theme-hypr .ldesc .lplay::before{
+  content:"> "; opacity:.85;
+}
+body.theme-hypr .playbtn:hover,
+body.theme-hypr .ldesc .lplay:hover,
+body.theme-hypr .tour-next:hover{
+  background:var(--white-acc); color:#070810;
+  box-shadow:0 0 14px rgba(87,242,255,.28);
+}
+body.theme-hypr .resumebtn{
+  border-radius:4px; background:rgba(255,162,38,.10); color:var(--gold);
+  border:1px solid var(--gold); animation:none; box-shadow:none; font-size:13px;
+}
+body.theme-hypr .resumebtn:hover{ background:var(--gold); color:#070810; }
+body.theme-hypr .ladder-list .ngplus{
+  border-radius:4px; background:rgba(187,154,247,.10); color:var(--acc-mid);
+  border:1px solid var(--acc-mid); box-shadow:none;
+}
+body.theme-hypr .ladder-list .ngplus:hover{ background:var(--acc-mid); color:#070810; }
+
+/* Filas de Escalera / Logros / Tablas limpias sin glows verdes ni amarillos */
+body.theme-hypr .ladder-prog .lpbar{ border-radius:2px; background:#06070d; }
+body.theme-hypr .ladder-prog .lpbar i{
+  border-radius:1px; background:var(--white-acc); box-shadow:none;
+}
+body.theme-hypr .ladder-prog b{ color:var(--white-acc); }
+body.theme-hypr .lrow,
+body.theme-hypr .arow,
+body.theme-hypr .board-row,
+body.theme-hypr .replay-row,
+body.theme-hypr .tut-card,
+body.theme-hypr .help-item,
+body.theme-hypr .rival-quote{
+  border-radius:4px; background:#090b13; border-color:#1f2438; box-shadow:none;
+}
+body.theme-hypr .lrow:hover{ border-color:#3b456b; transform:none; }
+body.theme-hypr .lrow.beaten{ border-color:#233145; }
+body.theme-hypr .lrow.beaten .lav img{ border-color:#2a4059; }
+body.theme-hypr .lrow.beaten .st{ color:#73daca; }
+body.theme-hypr .lrow.next{
+  border-color:var(--white-acc); animation:none;
+  box-shadow:inset 2px 0 0 var(--white-acc);
+}
+body.theme-hypr .lrow.next .lav img{ border-color:var(--white-acc); box-shadow:none; }
+body.theme-hypr .lrow.next .lav .lvl,
+body.theme-hypr .lrow.next .st{ color:var(--white-acc); border-color:var(--white-acc); }
+body.theme-hypr .lrow.boss{ background:#0c0a16; }
+body.theme-hypr .lrow.boss:not(.locked){ border-color:var(--acc-mid); box-shadow:none; }
+body.theme-hypr .ldiff i{ border-radius:0; height:4px; width:13px; background:#1c2133; }
+body.theme-hypr .ldiff i.on{ background:var(--danger); box-shadow:none; }
+body.theme-hypr .lav img,
+body.theme-hypr .rival-quote .rq-img{ border-radius:3px; }
+body.theme-hypr .lav .lvl{ border-radius:2px; background:#070810; }
+body.theme-hypr .lrow .st{ font-size:12px; font-weight:700; letter-spacing:.04em; }
+body.theme-hypr .arow.got{ border-color:#264653; }
+body.theme-hypr .arow.got .aav{ border-color:#57f2ff; color:#57f2ff; box-shadow:none; }
+body.theme-hypr .arw{ border-radius:3px; color:var(--white-acc); border-color:var(--white-acc); }
+body.theme-hypr .sw-tile{ border-radius:4px; }
+body.theme-hypr .crown{ font-size:11px; color:var(--gold); filter:none; }

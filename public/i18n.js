@@ -10,6 +10,7 @@
     // barra superior
     'status.connecting': { es: 'Conectando…',   en: 'Connecting…' },
     'status.connected':  { es: 'Conectado',     en: 'Connected' },
+    'status.local':      { es: 'Modo local',    en: 'Local mode' },
     'status.offline':    { es: 'Sin conexión',  en: 'Offline' },
     'status.netError':   { es: 'Error de red',  en: 'Network error' },
     'top.music':         { es: 'Música',        en: 'Music' },
@@ -62,7 +63,7 @@
     // menú principal
     'menu.name.ph': { es: 'TU NOMBRE (OPCIONAL)', en: 'YOUR NAME (OPTIONAL)' },
     'menu.drag':    { es: 'Arrastrar piezas para mover', en: 'Drag pieces to move' },
-    'menu.theme':   { es: 'Tema',    en: 'Theme' },
+    'menu.theme':   { es: 'Estilo de piezas', en: 'Piece style' },
     'menu.theme.neon':    { es: 'Neón',    en: 'Neon' },
     'menu.theme.classic': { es: 'Clásico', en: 'Classic' },
     'sub.settings':          { es: 'ajustes',  en: 'settings' },
@@ -86,14 +87,19 @@
     'ladder.next':  { es: 'Siguiente rival', en: 'Next rival' },
     'ladder.done':  { es: '¡Escalera completada! Eres la nueva leyenda.', en: 'Ladder complete! You are the new legend.' },
     'ladder.hidden':{ es: 'Rival oculto', en: 'Hidden rival' },
-    'ladder.awaken':{ es: 'Un sarcófago se abre en la oficina del último piso...', en: 'A sarcophagus opens in the top-floor office...' },
+    'ladder.awaken':{ es: 'Algo despierta en la cima de la torre...', en: 'Something awakens at the top of the tower...' },
     'ladder.nightmare': { es: 'Pesadilla', en: 'Nightmare' },
-    'ladder.ngplus':    { es: '☠ Nueva vuelta: modo pesadilla', en: '☠ New run: nightmare mode' },
-    'ladder.loopStart': { es: 'El CEO del Ajedrez puso a toda la torre a trabajar horas extra...', en: 'The CEO of Chess put the whole tower on overtime...' },
-    'ladder.doneNightmare': { es: '¡Pesadilla superada! Ni el Faraón CEO pudo contigo.', en: 'Nightmare cleared! Not even the Pharaoh CEO could stop you.' },
+    'ladder.ngplus':    { es: '[!] Nueva vuelta: modo pesadilla', en: '[!] New run: nightmare mode' },
+    'ladder.loopStart': { es: 'El espíritu de Deep Blue posee la torre...', en: 'The spirit of Deep Blue possesses the tower...' },
+    'ladder.doneNightmare': { es: '¡Pesadilla superada! Ni la máquina pudo contigo.', en: 'Nightmare cleared! Not even the machine could stop you.' },
     'theme.locked':    { es: 'Tema bloqueado: gana el logro «{a}»', en: 'Locked theme: earn the “{a}” achievement' },
 
-    // nombres de los temas (el color de cada uno vive en style.css)
+    // nombres de los temas / estilos de piezas
+    'theme.hypr':      { es: 'HyprASCII',  en: 'HyprASCII' },
+    'theme.hypr_vec':  { es: 'Vector CRT', en: 'CRT Vector' },
+    'theme.hypr_mat':  { es: 'Matriz 9x9', en: '9x9 Matrix' },
+    'theme.hypr_rog':  { es: 'Roguelike',  en: 'Roguelike' },
+    'theme.hypr_var':  { es: 'ASCII Puro', en: 'Pure ASCII' },
     'theme.neon':      { es: 'Neón',      en: 'Neon' },
     'theme.chesscom':  { es: 'Clásico',   en: 'Classic' },
     'theme.madera':    { es: 'Madera',    en: 'Wood' },
@@ -202,6 +208,7 @@
     'banner.oppGone':     { es: 'Rival desconectado · esperando reconexión…', en: 'Opponent disconnected · waiting to reconnect…' },
     'toast.oppBack':      { es: 'Rival reconectó', en: 'Opponent reconnected' },
     'toast.resumed':      { es: 'Reconectado a la partida', en: 'Reconnected to the match' },
+    'toast.offlineLocal': { es: 'Servidor online apagado · juega Escalera', en: 'Online server offline · play Ladder' },
     'err.codeInUse':      { es: 'Ese código ya está en uso, elige otro.', en: 'That code is already in use, pick another.' },
     'err.roomMissing':    { es: 'No existe una sala con ese código.',     en: 'No room exists with that code.' },
     'err.codeEmpty':      { es: 'Escribe un código para unirte.',         en: 'Type a code to join.' },
@@ -244,7 +251,7 @@
     'replay.end':    { es: 'FIN', en: 'END' },
 
     // tutorial cómo jugar
-    'tut.demoHint': { es: 'Toca una regla para ver el ejemplo ▶', en: 'Tap a rule to see an example ▶' },
+    'tut.demoHint': { es: 'Toca una regla para ver el ejemplo >>', en: 'Tap a rule to see an example >>' },
     'tut.1':  { es: 'Sin turnos: mueve cuando tengas energía. Se regenera 1 cada {regen} s (x2 en el último minuto).',
                 en: 'No turns: move whenever you have energy. It regenerates 1 every {regen}s (x2 in the final minute).' },
     'tut.2':  { es: 'Cada pieza tiene un coste de movimiento (tabla bajo el tablero). Mueve con clic o arrastrando.',
@@ -496,8 +503,8 @@
       en: 'A playable tutorial: six short lessons where you do the moving and nothing advances until you get it. First match? Start here.',
     },
     'tour.settings': {
-      es: 'Ajustes: tema visual, música, arrastre de piezas, los <b>emotes</b> (que vienen apagados) y tus <b>repeticiones</b> guardadas.',
-      en: 'Settings: visual theme, music, piece dragging, <b>emotes</b> (off by default) and your saved <b>replays</b>.',
+      es: 'Ajustes: estilo de piezas, música, arrastre, logros, los <b>emotes</b> (apagados de base) y tus <b>repeticiones</b>.',
+      en: 'Settings: piece style, music, dragging, achievements, <b>emotes</b> (off by default) and your saved <b>replays</b>.',
     },
     'tour.lang': {
       es: 'Cambia el idioma del juego cuando quieras desde aquí.',

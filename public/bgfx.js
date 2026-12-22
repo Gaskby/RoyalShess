@@ -48,6 +48,7 @@
      `shapeL` para oscurecer las formas y `vig` para que la viñeta no ennegrezca
      los bordes). `glowL` es la de los resplandores. */
   const THEME_PAL = {
+    hypr:      { hues: [192, 232, 272], sat: [68, 88], lum: [3, 6], glowL: 54, ascii: true },
     chesscom:  { hues: [78, 95, 110],   sat: [16, 30] },
     crt:       { hues: [135, 145, 155], sat: [55, 80] },
     madera:    { hues: [24, 32, 40],    sat: [30, 48], lum: [8, 12] },
@@ -56,6 +57,7 @@
     artico:    { hues: [196, 205, 215], sat: [16, 32], lum: [93, 89],
                  glowL: 55, shapeL: 38, vig: [90, 125, 155] },
   };
+  const ASCII_GLYPHS = ['#', '+', '*', ':', '=', '%', '~', '/', '^', ';'];
 
   function setTheme(name) {
     themePal = THEME_PAL[name] || null;
@@ -93,6 +95,7 @@
         h: rnd(-scene.spread / 2, scene.spread / 2),
         wob: rnd(0, Math.PI * 2), wobA: rnd(0, 12),   
         wire: Math.random() < scene.wire,
+        ch: pick(ASCII_GLYPHS),
       });
     }
   }
@@ -119,18 +122,21 @@
     ctx2.closePath();
   }
 
-  // estallido de final de partida corto: ~1 s
+  // estallido de final de partida o captura: ~1 s
   const sparks = [];
-  function burst(px, py, hue) {
-    for (let i = 0; i < 70; i++) {
-      const an = rnd(0, Math.PI * 2), sp = rnd(140, 640);
+  function burst(px, py, hue, count) {
+    const n = count || 70;
+    const isAscii = !!(themePal && themePal.ascii);
+    for (let i = 0; i < n; i++) {
+      const an = rnd(0, Math.PI * 2), sp = rnd(count ? 80 : 140, count ? 360 : 640);
       sparks.push({
         x: px, y: py,
-        vx: Math.cos(an) * sp, vy: Math.sin(an) * sp - rnd(0, 140),
+        vx: Math.cos(an) * sp, vy: Math.sin(an) * sp - rnd(0, count ? 80 : 140),
         s: rnd(3, 10), r: rnd(0, Math.PI * 2), vr: rnd(-7, 7),
         h: hue + rnd(-16, 16),
-        life: 1, decay: rnd(0.9, 1.7),   // vive entre ~0.6 y ~1.1 s
+        life: 1, decay: rnd(count ? 1.5 : 0.9, count ? 2.4 : 1.7),
         k: Math.random() < 0.5 ? 3 : 4,
+        ch: isAscii ? pick(ASCII_GLYPHS) : null,
       });
     }
   }
@@ -145,12 +151,19 @@
       p.vx *= 1 - 1.2 * dt;                     
       p.x += p.vx * dt; p.y += p.vy * dt; p.r += p.vr * dt;
       fg.save();
-      fg.translate(p.x, p.y); fg.rotate(p.r);
+      fg.translate(p.x, p.y);
       fg.globalAlpha = Math.max(0, Math.min(1, p.life));
-      fg.fillStyle = `hsl(${p.h} 90% 62%)`;
-      fg.shadowColor = `hsl(${p.h} 90% 60%)`; fg.shadowBlur = 9;
-      poly(fg, p.k, p.s);
-      fg.fill();
+      fg.fillStyle = `hsl(${p.h} 95% 68%)`;
+      fg.shadowColor = `hsl(${p.h} 95% 62%)`; fg.shadowBlur = 10;
+      if (p.ch) {
+        fg.font = `700 ${Math.round(11 + p.s * 1.15)}px "JetBrains Mono", Consolas, monospace`;
+        fg.textAlign = 'center'; fg.textBaseline = 'middle';
+        fg.fillText(p.ch, 0, 0);
+      } else {
+        fg.rotate(p.r);
+        poly(fg, p.k, p.s);
+        fg.fill();
+      }
       fg.restore();
     }
   }
@@ -232,7 +245,12 @@
         alpha = Math.max(0.3, alpha * 3);
         g.shadowColor = col(60, 1); g.shadowBlur = 12;
       }
-      if (s.k === 'ring') {
+      if (themePal && themePal.ascii) {
+        g.font = `700 ${Math.max(10, Math.round(s.s * 0.36))}px "JetBrains Mono", Consolas, monospace`;
+        g.fillStyle = col(66, Math.min(0.45, alpha * 1.65));
+        g.textAlign = 'center'; g.textBaseline = 'middle';
+        g.fillText(s.ch || '#', 0, 0);
+      } else if (s.k === 'ring') {
         g.beginPath(); g.arc(0, 0, s.s, 0, Math.PI * 2);
         g.strokeStyle = col(66, alpha); g.lineWidth = 1.5; g.stroke();
       } else if (s.k === 'dot') {

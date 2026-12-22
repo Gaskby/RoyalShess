@@ -88,3 +88,23 @@ rmrf(OUT);
 fs.mkdirSync(OUT, { recursive: true });
 walk(SRC);
 console.log('\nListo. El servidor servira dist/ mientras exista.\n');
+
+if (process.argv.includes('--itch')) {
+  const { execFileSync } = require('child_process');
+  const zipOut = path.join(__dirname, 'royalshess-itch.zip');
+  rmrf(zipOut);
+  // Usa Python zipfile con barras POSIX (/) obligatorias para el CDN Linux de Itch.io
+  const py = [
+    'import os, sys, zipfile',
+    'src, dst = sys.argv[1], sys.argv[2]',
+    'with zipfile.ZipFile(dst, "w", zipfile.ZIP_DEFLATED, compresslevel=9) as zf:',
+    '    for root, _, files in os.walk(src):',
+    '        for f in sorted(files):',
+    '            full = os.path.join(root, f)',
+    '            rel = os.path.relpath(full, src).replace("\\\\", "/")',
+    '            zf.write(full, rel)',
+  ].join('\n');
+  execFileSync('python', ['-c', py, OUT, zipOut], { stdio: 'inherit' });
+  const mb = (fs.statSync(zipOut).size / (1024 * 1024)).toFixed(2);
+  console.log(`Paquete Itch.io generado: royalshess-itch.zip (${mb} MB)\n`);
+}

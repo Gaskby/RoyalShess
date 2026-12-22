@@ -7,3 +7,6 @@ server/admin-key.txt
 skills-lock.json
 .agents
 tools/tiktok-studio/
+imagenes/
+*.zip
+c-engine/*.o

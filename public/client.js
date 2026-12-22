@@ -46,7 +46,27 @@ let musicOn = localStorage.getItem('rs-music') !== '0';     // música lo-fi de 
 // ?music=ambient lo fuerza en esta sesión (útil para probar)
 let musicStyle = localStorage.getItem('rs-mstyle') === 'ambient' ? 'ambient' : 'lofi';
 if (new URLSearchParams(location.search).get('music') === 'ambient') musicStyle = 'ambient';
-let theme = localStorage.getItem('rs-theme') || 'chesscom'; // catalogo en achievements.js
+// UI fija en Hyprland; los 4 estilos de piezas viven en ACH.THEMES (hypr_vec / hypr_mat / hypr_rog / hypr_var)
+const urlPieceStyle = new URLSearchParams(location.search).get('theme');
+let theme = urlPieceStyle || localStorage.getItem('rs-theme') || 'hypr_vec';
+const isHyprTheme = (t) => String(t || '').startsWith('hypr');
+
+function pieceMarkup(type, side){
+  return (isHyprTheme(theme) && window.RSAscii) ? window.RSAscii.svg(type, side || 'w') : GLYPH[type];
+}
+function paintPieceNode(node, type, side){
+  if (isHyprTheme(theme) && window.RSAscii){
+    const tag = theme + '_' + type + '_' + (side || 'w') + '_' + I18N.getLang();
+    if (node.dataset.ascii !== tag){
+      node.innerHTML = window.RSAscii.svg(type, side || 'w');
+      node.dataset.ascii = tag;
+    }
+  } else {
+    if (node.dataset.ascii) node.removeAttribute('data-ascii');
+    const g = GLYPH[type];
+    if (node.textContent !== g) node.textContent = g;
+  }
+}
 // escalera de leyendas: rivales vencidos hasta ahora y contra cual peleas
 const RV = window.RSRivals;
 // logros y catalogo de temas: la lista se edita en public/achievements.js
@@ -75,8 +95,8 @@ const rivalAt = (idx) => RV.ladderAt(idx, ladderLoop);
 // torre esta vuelta (x1 Deep Blue, x2 Deep Green caido, x3+ Deep Red)
 function corruptionColor(){
   const r = rivalAt(currentLadder);
-  if (r && r.id === 'faraon_overtime') return 'green';
-  if (r && r.id === 'faraon_plagas') return 'red';
+  if (r && r.id === 'deepgreen') return 'green';
+  if (r && r.id === 'deepred') return 'red';
   return ladderLoop === 1 ? 'blue' : ladderLoop === 2 ? 'green' : 'red';
 }
 // un rival esta poseido en pesadilla, salvo el propio jefe secreto que posee a los demas
@@ -221,7 +241,7 @@ function render(){
       pieceEls.set(p.id, el);
       setTimeout(() => el.classList.remove('pop'), 240);
     }
-    el.firstChild.textContent = GLYPH[p.type];
+    paintPieceNode(el.firstChild, p.type, p.color);
     const isChecker = state.checkers && state.checkers.includes(p.id);   // pieza que da jaque a TU rey
     const fx = pieceFx.get(p.id);
     el.className = 'piece ' + p.color +
@@ -373,7 +393,8 @@ function updateHUD(){
     cr.style.display = mine ? '' : 'none';
     if (mine){
       const kk = /^karina$/i.test((myName || '').trim());
-      cr.innerHTML = '👑' + (kk ? '<b>KK</b>' : '');
+      if (isHyprTheme(theme)) cr.textContent = kk ? '[^KK^]' : '[^+^]';
+      else cr.innerHTML = '👑' + (kk ? '<b>KK</b>' : '');
     }
   }
 
@@ -426,7 +447,7 @@ function onSquareClick(e){
   if (p && p.color === you){ selected={r,c}; render(); }
 }
 function sendMove(from, to){ send({ t:'move', from:[from.r,from.c], to:[to.r,to.c] }); }
-function send(obj){ if (ws && ws.readyState === WebSocket.OPEN) ws.send(JSON.stringify(obj)); }
+function send(obj){ if (ws && ws.readyState === 1) ws.send(JSON.stringify(obj)); }
 function sendName(){
   myName = (nameInput.value || '').trim().slice(0, 14);
   localStorage.setItem('rs-name', myName);
@@ -543,25 +564,39 @@ function showScreen(name){   // menu | settings | friend | waiting | search | tu
 function enableMenu(on){ menuEnabled=on; btnQueue.disabled=!on; btnFriend.disabled=!on; btnCPU.disabled=true; $('btnLadder').disabled=!on; $('btnLadder').textContent = tr(on ? 'menu.ladder' : 'status.connecting'); btnQueue.textContent = tr('menu.search'); }
 function setStatus(ok, key){ lastStatusKey = key; statusEl.classList.toggle('ok', ok); statusTxt.textContent = tr(key); }
 
-// WebSocket
-// El reintento vive en su propia variable para que no se acumulen timers: al
-// volver de segundo plano queremos reconectar YA, sin esperar al del onclose y
-// sin acabar con dos sockets abiertos.
+// WebSocket hibrido: servidor propio en web / servidor remoto desde Itch.io + respaldo local en navegador
 let reconnectTimer = null;
 function scheduleReconnect(ms){
   clearTimeout(reconnectTimer);
   reconnectTimer = setTimeout(connect, ms);
 }
-function connect(){
-  clearTimeout(reconnectTimer); reconnectTimer = null;
-  // si ya hay un socket vivo o abriendose, no abrimos otro
-  if (ws && (ws.readyState === WebSocket.OPEN || ws.readyState === WebSocket.CONNECTING)) return;
-  const proto = location.protocol === 'https:' ? 'wss' : 'ws';
-  ws = new WebSocket(`${proto}://${location.host}`);
-  ws.onopen  = () => { setStatus(true, 'status.connected'); enableMenu(true); sendName(); };
-  ws.onclose = () => { setStatus(false, 'status.offline'); enableMenu(false); showScreen('menu'); scheduleReconnect(1500); };
-  ws.onerror = () => setStatus(false, 'status.netError');
-  ws.onmessage = (ev) => {
+function isStaticEmbedHost(){
+  if (location.protocol === 'file:') return true;
+  const h = location.hostname || '';
+  return /itch\.zone$|hwcdn\.net$|itch\.io$/i.test(h);
+}
+function attachWsHandlers(sock, isLocal){
+  sock.onopen = () => {
+    setStatus(true, isLocal ? 'status.local' : 'status.connected');
+    enableMenu(true);
+    sendName();
+  };
+  sock.onclose = () => {
+    if (ws !== sock) return;
+    if (isStaticEmbedHost() && window.RSLocalServer){
+      bootLocalSocket();
+      return;
+    }
+    setStatus(false, 'status.offline');
+    enableMenu(false);
+    showScreen('menu');
+    scheduleReconnect(1500);
+  };
+  sock.onerror = () => {
+    if (ws !== sock) return;
+    if (!isStaticEmbedHost()) setStatus(false, 'status.netError');
+  };
+  sock.onmessage = (ev) => {
     let msg; try { msg = JSON.parse(ev.data); } catch(_e){ return; }
     if (msg.t === 'welcome' || msg.t === 'lobby'){ state=null; selected=null; prevPhase=null; currentLadder=pendingLadder; pendingLadder=null; hideBanner(); stopTaunts(); clearEmotes(); closeEmoteTray(); $('emoteDock').classList.remove('show'); showScreen('menu'); updateAmbience(); return; }
     if (msg.t === 'emote'){ if (emotesOn) showEmoteBurst(msg.from, msg.i); return; }
@@ -579,6 +614,42 @@ function connect(){
     if (msg.t === 'top'){ renderBoard(msg); return; }
     if (msg.t === 'state'){ onState(msg); return; }
   };
+}
+function bootLocalSocket(){
+  if (!window.RSLocalServer) return;
+  if (ws && ws.isLocal && ws.readyState === 1) return;
+  try { if (ws) ws.close(); } catch(_e){}
+  const localSock = window.RSLocalServer.createSocket();
+  ws = localSock;
+  attachWsHandlers(localSock, true);
+}
+function connect(){
+  clearTimeout(reconnectTimer); reconnectTimer = null;
+  if (ws && (ws.readyState === 1 || ws.readyState === 0)) return;
+  if (location.protocol === 'file:' || new URLSearchParams(location.search).get('local') === '1'){
+    bootLocalSocket();
+    return;
+  }
+  const embed = isStaticEmbedHost();
+  const proto = location.protocol === 'https:' ? 'wss' : 'ws';
+  const remoteUrl = (window.RSConfig && window.RSConfig.server && window.RSConfig.server.remoteWs) || 'wss://royalshess.com';
+  const targetUrl = embed ? remoteUrl : `${proto}://${location.host}`;
+  let sock;
+  try {
+    sock = new WebSocket(targetUrl);
+  } catch (_e) {
+    if (embed) { bootLocalSocket(); return; }
+    scheduleReconnect(1500);
+    return;
+  }
+  ws = sock;
+  attachWsHandlers(sock, false);
+  if (embed){
+    // Si desde Itch.io el servidor remoto tarda >2.2s o esta apagado, activa modo local al instante
+    setTimeout(() => {
+      if (ws === sock && sock.readyState !== 1) bootLocalSocket();
+    }, 2200);
+  }
 }
 
 function onState(msg){
@@ -604,6 +675,15 @@ function onState(msg){
   if (prev && JSON.stringify(prev.lastMove) !== JSON.stringify(state.lastMove)){
     const captured = (prev.material.w + prev.material.b) !== (state.material.w + state.material.b);
     sfx(captured ? 'cap' : 'move');
+    if (captured && isHyprTheme(theme) && state.lastMove && window.RSBG){
+      const d = toDisplay(state.lastMove.tr, state.lastMove.tc);
+      const sq = displaySquareEl(d.dr, d.dc);
+      if (sq){
+        const sr = sq.getBoundingClientRect();
+        const moverW = prev.material.b > state.material.b;
+        window.RSBG.burst(sr.left + sr.width / 2, sr.top + sr.height / 2, moverW ? 188 : 28, 20);
+      }
+    }
     if (state.check.w || state.check.b) sfx('check');
     // el rival de la escalera presume cuando te come una pieza
     if (captured && prev.material[you] > state.material[you] && currentLadder != null && Math.random() < 0.5){
@@ -679,7 +759,7 @@ function handleReject(reason){
     else { showToast(tr(codeKeys[reason])); }
     return;
   }
-  const map = { 'sin-energia':'toast.noEnergy', 'ilegal':'toast.illegal', 'no-es-tuya':'toast.notYours', 'no-corriendo':'toast.notRunning', 'rey-protegido':'toast.kingGrace', 'rival-se-fue':'err.rivalGone' };
+  const map = { 'sin-energia':'toast.noEnergy', 'ilegal':'toast.illegal', 'no-es-tuya':'toast.notYours', 'no-corriendo':'toast.notRunning', 'rey-protegido':'toast.kingGrace', 'rival-se-fue':'err.rivalGone', 'offline-local':'toast.offlineLocal' };
   showToast(map[reason] ? tr(map[reason]) : tr('toast.rejected'));
 }
 
@@ -849,7 +929,7 @@ function crownDrop(){
   const tx = Math.round(t.left + 6), ty = Math.round(t.top - 8);
   const c = document.createElement('div');
   c.className = 'crowndrop';
-  c.textContent = '👑';
+  c.textContent = isHyprTheme(theme) ? '[^+^]' : '👑';
   document.body.appendChild(c);
   c.animate([
     { transform: `translate(${tx}px, -90px) scale(2.6) rotate(-14deg)`, opacity: 0 },
@@ -1003,7 +1083,7 @@ function buildCfgPieces(){
   ['p','n','b','r','q','k'].forEach(t => {
     const name = document.createElement('div');
     name.className = 'cfg-name';
-    name.innerHTML = `<span class="g">${GLYPH[t]}</span>${pieceName(t)}`;
+    name.innerHTML = `<span class="g">${pieceMarkup(t, 'w')}</span>${pieceName(t)}`;
     grid.appendChild(name);
     const cost = document.createElement('input');
     cost.type = 'number'; cost.min = '0'; cost.max = '20'; cost.step = '1';
@@ -1026,8 +1106,8 @@ function buildLegend(){
   const row=$('legendRow'); row.innerHTML='';
   ['p','n','b','r','q','k'].forEach(t=>{
     const chip=document.createElement('div'); chip.className='chip';
-    const recover = E.VALUE[t] ? '+'+(E.VALUE[t]*window.RSConfig.energy.captureRefund) : '—';
-    chip.innerHTML=`<span class="g">${GLYPH[t]}</span> <b>${E.MOVE_COST[t]}</b> <i>${recover}</i>`;
+    const recover = E.VALUE[t] ? '+'+(E.VALUE[t]*window.RSConfig.energy.captureRefund) : '--';
+    chip.innerHTML=`<span class="g">${pieceMarkup(t, 'w')}</span> <b>${E.MOVE_COST[t]}</b> <i>${recover}</i>`;
     chip.title = tr('legend.chip').replace('{name}', pieceName(t)).replace('{cost}', E.MOVE_COST[t]).replace('{rec}', recover);
     row.appendChild(chip);
   });
@@ -1158,7 +1238,7 @@ function applyLang(){
   buildAch();
   updateAchTally();
   if (curScreen) showScreen(curScreen);
-  if (state) updateHUD();
+  if (state) render();
   // la marca se aparta de la píldora de idiomas fija su ancho depende de cuántos haya
   const lr = $('langRow'), brand = document.querySelector('.brand');
   if (lr && brand) brand.style.marginLeft = (lr.offsetWidth + 14) + 'px';
@@ -1166,13 +1246,14 @@ function applyLang(){
 
 // botones de idioma: uno por cada idioma de i18n.js añadir idioma = solo editar ese archivo
 const langRow = $('langRow');
+const hyprQuickBtn = $('hyprBtn');
 I18N.LANGS.forEach(l => {
   const b = document.createElement('button');
   b.className = 'btn tbtn';
   b.dataset.lang = l;
   b.textContent = l.toUpperCase();
   b.addEventListener('click', () => { I18N.setLang(l); localStorage.setItem('rs-lang', l); applyLang(); });
-  langRow.appendChild(b);
+  langRow.insertBefore(b, hyprQuickBtn || null);
 });
 
 // tutorial cómo jugar: lista de reglas desde i18n.js; clic = demo animada
@@ -1218,7 +1299,7 @@ function demoReset(set){
   demoPieces = set.map(([col, t, r, c]) => {
     const el = document.createElement('div');
     el.className = 'dpiece ' + col;
-    el.textContent = GLYPH[t];
+    el.innerHTML = pieceMarkup(t, col);
     el.style.transform = `translate(${c*100}%, ${r*100}%)`;
     $('demoPieces').appendChild(el);
     return { el, r, c };
@@ -1634,9 +1715,11 @@ function buildLadder(){
   const total = rivals.filter((_, i) => shown(i)).length;
   // cabecera de progreso: cuántas leyendas llevas vencidas
   const prog = $('ladderProg');
+  const hyprMode = isHyprTheme(theme);
   if (prog){
     const done = Math.min(ladderProg, total);
-    const mark = ladderLoop > 0 ? `<b class="loopmark">☠ ${escHtml(tr('ladder.nightmare'))} ×${ladderLoop}</b>` : '';
+    const skull = hyprMode ? '[!]' : '☠';
+    const mark = ladderLoop > 0 ? `<b class="loopmark">${skull} ${escHtml(tr('ladder.nightmare'))} x${ladderLoop}</b>` : '';
     prog.innerHTML =
       `<span>${escHtml(tr('ladder.prog'))}</span>` + mark +
       `<div class="lpbar"><i style="width:${Math.round(100 * done / total)}%"></i></div>` +
@@ -1646,7 +1729,8 @@ function buildLadder(){
   if (ladderProg >= rivals.length){
     const ng = document.createElement('button');
     ng.className = 'ngplus';
-    ng.textContent = tr('ladder.ngplus');
+    const ngTxt = tr('ladder.ngplus');
+    ng.textContent = hyprMode ? ngTxt.replace(/^☠\s*/, '[!] ') : ngTxt;
     ng.addEventListener('click', startNightmare);
     list.appendChild(ng);
   }
@@ -1659,7 +1743,9 @@ function buildLadder(){
     row.className = 'lrow' +
       (beaten ? ' beaten' : isNext ? ' next' : ' locked') +
       (boss ? ' boss' : '');
-    const st = beaten ? '✓' : isNext ? '▶' : '🔒';
+    const st = hyprMode
+      ? (beaten ? '[OK]' : isNext ? '[>>]' : '[--]')
+      : (beaten ? '✓' : isNext ? '▶' : '🔒');
     const stCls = beaten ? 'beaten' : isNext ? 'next' : '';
     // dificultad en 5 barritas según el piso de la torre
     const diff = Math.ceil((i + 1) * 5 / rivals.length);
@@ -1669,9 +1755,10 @@ function buildLadder(){
     const img   = locked ? MYSTERY_IMG : (r.img || RV.DEFAULT_IMG);
     const name  = locked ? '???' : escHtml(r.name);
     const title = locked ? escHtml(tr('ladder.hidden')) : escHtml(r.title[lang] || r.title.es);
+    const bossMark = boss ? (hyprMode ? '[ROOT] ' : '👑 ') : '';
     row.innerHTML =
       `<div class="lav"><img src="${img}" alt=""><span class="lvl">${i + 1}</span></div>` +
-      `<div class="lmain"><div class="ln">${boss ? '👑 ' : ''}${name}</div>` +
+      `<div class="lmain"><div class="ln">${bossMark}${name}</div>` +
         `<div class="lt">${title}</div>` +
         `<div class="ldiff">${dots}</div></div>` +
       `<div class="st ${stCls}">${st}</div>`;
@@ -1706,8 +1793,8 @@ let ascending = false;
 function ascentColor(destIdx){
   if (ladderLoop === 0) return null;
   const r = rivalAt(destIdx);
-  if (r && r.id === 'faraon_overtime') return 'green';
-  if (r && r.id === 'faraon_plagas') return 'red';
+  if (r && r.id === 'deepgreen') return 'green';
+  if (r && r.id === 'deepred') return 'red';
   return ladderLoop === 1 ? 'blue' : ladderLoop === 2 ? 'green' : 'red';
 }
 let skipNextScene = false;   // la escena ya cambio durante la subida: no cortar dos veces
@@ -1754,25 +1841,54 @@ function startNightmare(){
 
 // frases del rival durante la partida, solo en la escalera. Editables en rivals.js
 let tauntTimer = null, tauntHide = null;
+function syncRivalTty(line, active){
+  const oppCard = $('sideTop') && $('sideTop').querySelector('.pcard');
+  if (!oppCard) return;
+  let tty = oppCard.querySelector('.rival-tty');
+  if (!tty){
+    tty = document.createElement('div');
+    tty.className = 'rival-tty';
+    oppCard.appendChild(tty);
+  }
+  // Limpia cualquier rival-tty que haya quedado en tu propia tarjeta al cambiar de bando
+  const myCard = $('sideBottom') && $('sideBottom').querySelector('.pcard');
+  if (myCard){
+    const stray = myCard.querySelector('.rival-tty');
+    if (stray) stray.remove();
+  }
+  if (active && line){
+    tty.textContent = line;
+    tty.classList.add('on');
+  } else {
+    tty.classList.remove('on');
+  }
+}
 function showTaunt(txt){   // txt fuerza una frase concreta la intro; sin el, taunt al azar
   if (currentLadder == null || !state || state.phase !== 'live') return;
   const r = rivalAt(currentLadder);
   const list = (r.taunts && (r.taunts[I18N.getLang()] || r.taunts.es)) || [];
   if (txt == null && !list.length) return;
+  const chosen = txt != null ? txt : list[Math.floor(Math.random() * list.length)];
   $('tauntImg').src = r.img || RV.DEFAULT_IMG;
   possessFx($('tauntImg'), isPossessed(r));
-  $('tauntTxt').textContent = txt != null ? txt : list[Math.floor(Math.random() * list.length)];
+  $('tauntTxt').textContent = chosen;
   const el = $('taunt');
   el.classList.add('show');
+  syncRivalTty(chosen, true);
   positionTaunt();
   clearTimeout(tauntHide);
-  tauntHide = setTimeout(() => el.classList.remove('show'), 4500);
+  tauntHide = setTimeout(() => {
+    el.classList.remove('show');
+    syncRivalTty('', false);
+  }, 4500);
 }
 // coloca la burbuja centrada arriba pero elevandola lo justo para que su borde
 // inferior quede SIEMPRE por encima del tablero, sea cual sea la resolucion
 function positionTaunt(){
   const el = $('taunt');
-  if (!el.classList.contains('show')) return;
+  if (!el.classList.contains('show') || isHyprTheme(theme)) return;
+  el.style.left = '';
+  el.style.width = '';
   const boardTop = boardWrap.getBoundingClientRect().top;
   const h = el.offsetHeight || 52;
   let top = boardTop - 10 - h;          // 10px de aire sobre el tablero
@@ -1803,6 +1919,7 @@ function stopTaunts(){
   clearTimeout(tauntTimer); tauntTimer = null;
   clearTimeout(tauntHide);
   const el = $('taunt'); if (el) el.classList.remove('show');
+  syncRivalTty('', false);
 }
 $('btnLadder').addEventListener('click', () => { ladderOpen = ladderProg; buildLadder(); showScreen('ladder'); });
 $('btnLadderBack').addEventListener('click', () => showScreen('menu'));
@@ -1814,14 +1931,24 @@ btnRematch.addEventListener('click', () => { ensureAudio(); send({t:'rematch'});
 // tema visual: clase en <body> + fondo animado a juego; persiste en localStorage.
 // El catalogo de temas y el logro que pide cada uno viven en achievements.js
 function applyTheme(){
-  if (!ACH.themeOpen(theme)) theme = 'chesscom';   // candado: aun no lo has ganado
-  for (const t of ACH.THEMES) document.body.classList.toggle('theme-' + t.id, theme === t.id);
+  if (!ACH.themeOpen(theme)) theme = 'hypr_vec';
+  ['chesscom','neon','madera','synthwave','crt','artico','oro'].forEach(id => {
+    document.body.classList.remove('theme-' + id);
+  });
+  document.body.classList.add('theme-hypr');
+  if (window.RSAscii && window.RSAscii.setStyle) window.RSAscii.setStyle(theme);
+  const lr = $('langRow'), br = document.querySelector('.brand');
+  if (lr && br) br.style.marginLeft = (lr.offsetWidth + 14) + 'px';
   buildThemeGrid();
-  if (window.RSBG && window.RSBG.setTheme) window.RSBG.setTheme(theme);
+  if ($('legendRow')) buildLegend();
+  if ($('cfgPieces')) buildCfgPieces();
+  if ($('ladderList')) buildLadder();
+  if (state) render();
+  positionTaunt();
+  if (window.RSBG && window.RSBG.setTheme) window.RSBG.setTheme('hypr');
 }
 function setTheme(t){ theme = t; localStorage.setItem('rs-theme', t); applyTheme(); }
-// una muestra por tema: sus dos colores de casilla, su acento y, si esta
-// bloqueado, el candado. Los colores de cada muestra estan en style.css
+// una muestra por estilo de piezas en Ajustes
 function buildThemeGrid(){
   const grid = $('themeGrid'); if (!grid) return;
   grid.innerHTML = '';
@@ -1831,13 +1958,13 @@ function buildThemeGrid(){
     if (unlocked) open++;
     const b = document.createElement('button');
     b.className = 'sw t-' + t.id + (theme === t.id ? ' on' : '') + (unlocked ? '' : ' locked');
+    const swatchPiece = (isHyprTheme(t.id) && window.RSAscii) ? window.RSAscii.svg('n', 'w', t.id) : GLYPH.n;
     b.innerHTML =
-      `<span class="sw-tile"><span class="sw-g">${GLYPH.n}</span><span class="sw-bar"></span>` +
+      `<span class="sw-tile"><span class="sw-g">${swatchPiece}</span><span class="sw-bar"></span>` +
       (unlocked ? '' : `<span class="sw-lock">${RSIcons.svg('lock')}</span>`) +
       `</span><span class="sw-name">${escHtml(tr('theme.' + t.id))}</span>`;
     b.addEventListener('click', () => {
       if (!unlocked){
-        // el candado dice QUE hay que hacer, no solo que esta cerrado
         showToast(tr('theme.locked').replace('{a}', tr('ach.' + ACH.themeNeeds(t.id) + '.n')));
         return;
       }
