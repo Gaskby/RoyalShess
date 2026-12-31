@@ -14,7 +14,7 @@
    Al desplegar cambios conviene subir VERSION: borra las caches viejas de
    golpe. Ya no es lo unico que nos salva (el codigo va a red primero, ver
    mas abajo), pero deja el disco limpio entre versiones. */
-const VERSION = 'v16';
+const VERSION = 'v18';
 const SHELL = `royalshess-shell-${VERSION}`;
 const RUNTIME = `royalshess-runtime-${VERSION}`;
 const FONTS = `royalshess-fonts-${VERSION}`;
@@ -101,7 +101,7 @@ function withTimeout(promise, ms) {
 async function networkFirst(req, cacheName) {
   const cache = await caches.open(cacheName);
   try {
-    const res = await withTimeout(fetch(req), NET_TIMEOUT);
+    const res = await withTimeout(fetch(req, { cache: 'no-cache' }), NET_TIMEOUT);
     if (res && res.ok) cache.put(req, res.clone());
     return res;
   } catch (_e) {

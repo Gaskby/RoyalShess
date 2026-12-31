@@ -46,9 +46,17 @@ let musicOn = localStorage.getItem('rs-music') !== '0';     // música lo-fi de 
 // ?music=ambient lo fuerza en esta sesión (útil para probar)
 let musicStyle = localStorage.getItem('rs-mstyle') === 'ambient' ? 'ambient' : 'lofi';
 if (new URLSearchParams(location.search).get('music') === 'ambient') musicStyle = 'ambient';
-// UI fija en Hyprland; los 4 estilos de piezas viven en ACH.THEMES (hypr_vec / hypr_mat / hypr_rog / hypr_var)
-const urlPieceStyle = new URLSearchParams(location.search).get('theme');
-let theme = urlPieceStyle || localStorage.getItem('rs-theme') || 'hypr_var';
+// Tema visual por defecto: 'chesscom' (catalogo en achievements.js); Hyprland queda como tema extra
+// con sus 4 variantes de piezas ASCII ('hypr_var' ASCII Puro por defecto).
+const HYPR_STYLES = ['hypr_var', 'hypr_vec', 'hypr_mat', 'hypr_rog'];
+const urlThemeParam = new URLSearchParams(location.search).get('theme');
+let hyprPieceStyle = (HYPR_STYLES.includes(urlThemeParam) ? urlThemeParam : null)
+  || localStorage.getItem('rs-hypr-piece')
+  || 'hypr_var';
+if (!HYPR_STYLES.includes(hyprPieceStyle)) hyprPieceStyle = 'hypr_var';
+let theme = (HYPR_STYLES.includes(urlThemeParam) ? 'hypr' : urlThemeParam)
+  || localStorage.getItem('rs-theme')
+  || 'chesscom';
 const isHyprTheme = (t) => String(t || '').startsWith('hypr');
 
 function pieceMarkup(type, side){
@@ -56,7 +64,7 @@ function pieceMarkup(type, side){
 }
 function paintPieceNode(node, type, side){
   if (isHyprTheme(theme) && window.RSAscii){
-    const tag = theme + '_' + type + '_' + (side || 'w') + '_' + I18N.getLang();
+    const tag = hyprPieceStyle + '_' + type + '_' + (side || 'w') + '_' + I18N.getLang();
     if (node.dataset.ascii !== tag){
       node.innerHTML = window.RSAscii.svg(type, side || 'w');
       node.dataset.ascii = tag;
@@ -1235,6 +1243,7 @@ function applyLang(){
   buildHelp();
   buildLadder();
   buildThemeGrid();   // los nombres de los temas y de los logros tambien se traducen
+  buildHyprPieceRow();
   buildAch();
   updateAchTally();
   if (curScreen) showScreen(curScreen);
@@ -1246,14 +1255,13 @@ function applyLang(){
 
 // botones de idioma: uno por cada idioma de i18n.js añadir idioma = solo editar ese archivo
 const langRow = $('langRow');
-const hyprQuickBtn = $('hyprBtn');
 I18N.LANGS.forEach(l => {
   const b = document.createElement('button');
   b.className = 'btn tbtn';
   b.dataset.lang = l;
   b.textContent = l.toUpperCase();
   b.addEventListener('click', () => { I18N.setLang(l); localStorage.setItem('rs-lang', l); applyLang(); });
-  langRow.insertBefore(b, hyprQuickBtn || null);
+  langRow.appendChild(b);
 });
 
 // tutorial cómo jugar: lista de reglas desde i18n.js; clic = demo animada
@@ -1931,24 +1939,49 @@ btnRematch.addEventListener('click', () => { ensureAudio(); send({t:'rematch'});
 // tema visual: clase en <body> + fondo animado a juego; persiste en localStorage.
 // El catalogo de temas y el logro que pide cada uno viven en achievements.js
 function applyTheme(){
-  if (!ACH.themeOpen(theme)) theme = 'hypr_var';
-  ['chesscom','neon','madera','synthwave','crt','artico','oro'].forEach(id => {
-    document.body.classList.remove('theme-' + id);
-  });
-  document.body.classList.add('theme-hypr');
-  if (window.RSAscii && window.RSAscii.setStyle) window.RSAscii.setStyle(theme);
+  if (!ACH.themeOpen(theme)) theme = 'chesscom';
+  for (const t of ACH.THEMES){
+    document.body.classList.toggle('theme-' + t.id, theme === t.id);
+  }
+  if (window.RSAscii && window.RSAscii.setStyle) window.RSAscii.setStyle(hyprPieceStyle);
   const lr = $('langRow'), br = document.querySelector('.brand');
   if (lr && br) br.style.marginLeft = (lr.offsetWidth + 14) + 'px';
   buildThemeGrid();
+  buildHyprPieceRow();
   if ($('legendRow')) buildLegend();
   if ($('cfgPieces')) buildCfgPieces();
   if ($('ladderList')) buildLadder();
   if (state) render();
   positionTaunt();
-  if (window.RSBG && window.RSBG.setTheme) window.RSBG.setTheme('hypr');
+  if (window.RSBG && window.RSBG.setTheme) window.RSBG.setTheme(isHyprTheme(theme) ? 'hypr' : theme);
 }
 function setTheme(t){ theme = t; localStorage.setItem('rs-theme', t); applyTheme(); }
-// una muestra por estilo de piezas en Ajustes
+function setHyprPieceStyle(st){
+  if (!HYPR_STYLES.includes(st)) return;
+  hyprPieceStyle = st;
+  localStorage.setItem('rs-hypr-piece', st);
+  applyTheme();
+}
+function buildHyprPieceRow(){
+  const row = $('hyprPieceRow'); if (!row) return;
+  const active = isHyprTheme(theme);
+  row.style.display = active ? '' : 'none';
+  if (!active){ row.innerHTML = ''; return; }
+  row.innerHTML = '';
+  const lbl = document.createElement('span');
+  lbl.className = 'theme-label';
+  lbl.textContent = tr('settings.ascii');
+  row.appendChild(lbl);
+  for (const st of HYPR_STYLES){
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'btn tbtn' + (hyprPieceStyle === st ? ' on' : '');
+    b.textContent = tr('theme.' + st);
+    b.addEventListener('click', () => setHyprPieceStyle(st));
+    row.appendChild(b);
+  }
+}
+// una muestra por tema en Ajustes (incluyendo Hyprland con su pieza ASCII activa)
 function buildThemeGrid(){
   const grid = $('themeGrid'); if (!grid) return;
   grid.innerHTML = '';
@@ -1958,7 +1991,7 @@ function buildThemeGrid(){
     if (unlocked) open++;
     const b = document.createElement('button');
     b.className = 'sw t-' + t.id + (theme === t.id ? ' on' : '') + (unlocked ? '' : ' locked');
-    const swatchPiece = (isHyprTheme(t.id) && window.RSAscii) ? window.RSAscii.svg('n', 'w', t.id) : GLYPH.n;
+    const swatchPiece = (isHyprTheme(t.id) && window.RSAscii) ? window.RSAscii.svg('n', 'w', hyprPieceStyle) : GLYPH.n;
     b.innerHTML =
       `<span class="sw-tile"><span class="sw-g">${swatchPiece}</span><span class="sw-bar"></span>` +
       (unlocked ? '' : `<span class="sw-lock">${RSIcons.svg('lock')}</span>`) +

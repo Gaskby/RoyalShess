@@ -63,10 +63,11 @@
     // menú principal
     'menu.name.ph': { es: 'TU NOMBRE (OPCIONAL)', en: 'YOUR NAME (OPTIONAL)' },
     'menu.drag':    { es: 'Arrastrar piezas para mover', en: 'Drag pieces to move' },
-    'menu.theme':   { es: 'Estilo de piezas', en: 'Piece style' },
+    'menu.theme':   { es: 'Tema',    en: 'Theme' },
     'menu.theme.neon':    { es: 'Neón',    en: 'Neon' },
     'menu.theme.classic': { es: 'Clásico', en: 'Classic' },
     'sub.settings':          { es: 'ajustes',  en: 'settings' },
+    'settings.ascii':        { es: 'Piezas ASCII', en: 'ASCII pieces' },
     'settings.music':        { es: 'Música',   en: 'Music' },
     'settings.music.lofi':   { es: 'Lo-fi',    en: 'Lo-fi' },
     'settings.music.ambient':{ es: 'Ambient',  en: 'Ambient' },
@@ -95,7 +96,7 @@
     'theme.locked':    { es: 'Tema bloqueado: gana el logro «{a}»', en: 'Locked theme: earn the “{a}” achievement' },
 
     // nombres de los temas / estilos de piezas
-    'theme.hypr':      { es: 'HyprASCII',  en: 'HyprASCII' },
+    'theme.hypr':      { es: 'Hyprland',   en: 'Hyprland' },
     'theme.hypr_vec':  { es: 'Vector CRT', en: 'CRT Vector' },
     'theme.hypr_mat':  { es: 'Matriz 9x9', en: '9x9 Matrix' },
     'theme.hypr_rog':  { es: 'Roguelike',  en: 'Roguelike' },

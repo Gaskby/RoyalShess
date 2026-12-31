@@ -42,10 +42,10 @@
       check: (m) => m.foeStripped },
 
     // gana por abandono no cuenta: ahi no te ha dado tiempo a perder nada
-    { id: 'intocable',  icon: 'achIntocable', /* reward: 'artico', */
+    { id: 'intocable',  icon: 'achIntocable', reward: 'artico',
       check: (m) => m.won && m.reason !== 'abandon' && !m.lostPiece },
 
-    { id: 'pesadilla',  icon: 'achPesadilla', /* reward: 'oro', */
+    { id: 'pesadilla',  icon: 'achPesadilla', reward: 'oro',
       check: (m) => m.towerDone && m.loop > 0 },
 
     { id: 'impecable',  icon: 'achImpecable',
@@ -55,23 +55,15 @@
   /* CATÁLOGO DE TEMAS. Los colores viven en style.css (`body.theme-<id>` para
      el juego y `.sw.t-<id>` para el botón del selector); aquí solo está el
      orden en que salen y qué logro hace falta para poder usarlos. */
-  /* CATÁLOGO DE TEMAS. HyprASCII queda como único tema activo del juego.
-     Los temas clásicos siguen guardados en ARCHIVED_THEMES y en style.css por
-     si algún día quieres volver a habilitarlos. */
-  const ARCHIVED_THEMES = [
+  const THEMES = [
     { id: 'chesscom' },
     { id: 'neon' },
     { id: 'madera' },
     { id: 'synthwave' },
+    { id: 'hypr' },
     { id: 'crt',    needs: 'pesadilla' },
     { id: 'artico', needs: 'intocable' },
     { id: 'oro',    needs: 'pesadilla' },
-  ];
-  const THEMES = [
-    { id: 'hypr_var' },
-    { id: 'hypr_vec' },
-    { id: 'hypr_mat' },
-    { id: 'hypr_rog' },
   ];
 
   let got = {};

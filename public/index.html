@@ -23,8 +23,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=Cinzel:wght@700;800&family=JetBrains+Mono:wght@500;700;800&family=Outfit:wght@700;800&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="./style.css">
 </head>
-<body class="booting theme-hypr">
-<span class="lang-row" id="langRow"><button class="btn tbtn" id="hyprBtn" type="button" style="display:none">[HYPR]</button></span>
+<body class="booting theme-chesscom">
+<span class="lang-row" id="langRow"></span>
 <div class="app">
   <div class="topbar">
     <div class="brand"><h1><span class="b-royal">Royal</span><span class="b-shess">Shess</span></h1><small>online</small></div>
@@ -116,10 +116,11 @@
 
     <div id="screenSettings" style="display:none">
       <div class="theme-head">
-        <span class="theme-label" data-i18n="menu.theme">Estilo de piezas</span>
+        <span class="theme-label" data-i18n="menu.theme">Tema</span>
         <span class="theme-count" id="themeCount"></span>
       </div>
       <div class="theme-grid" id="themeGrid"></div>
+      <div class="theme-row" id="hyprPieceRow" style="display:none"></div>
       <div class="theme-row">
         <span class="theme-label" data-i18n="settings.music">Música</span>
         <button class="btn tbtn" id="musicLofi" data-i18n="settings.music.lofi">Lo-fi</button>
